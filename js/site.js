@@ -272,37 +272,6 @@
     steps.forEach(function(s){ io.observe(s); });
   }
 
-  /* Sayfa üstü dil seçici: hesaplayıcının profil kaydıyla (umt3d_calc_profile_v1) eşitlenir */
-  var SITE_LANGS = [["tr","Türkçe"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt","Português"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["zh","中文"],["ja","日本語"],["ko","한국어"],["hi","हिन्दी"]];
-  var PROFILE_KEY = "umt3d_calc_profile_v1";
-  function readProfile(){
-    try{ return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}") || {}; }catch(e){ return {}; }
-  }
-  function initSiteLang(){
-    var sel = document.getElementById("siteLang");
-    if(!sel) return;
-    SITE_LANGS.forEach(function(l){
-      var o = document.createElement("option");
-      o.value = l[0]; o.textContent = l[1];
-      sel.appendChild(o);
-    });
-    var cur = readProfile().lang || "tr";
-    sel.value = SITE_LANGS.some(function(l){ return l[0] === cur; }) ? cur : "tr";
-    sel.addEventListener("change", function(){
-      var p = readProfile();
-      p.lang = sel.value;
-      try{ localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }catch(e){ /* ignore */ }
-      if(document.getElementById("langSelect")){ location.reload(); return; }
-      var note = document.createElement("div");
-      note.className = "lang-note";
-      note.setAttribute("role", "status");
-      note.textContent = "Dil tercihin kaydedildi. Hesaplayıcıda uygulanır; bu sayfanın metinleri şimdilik Türkçe.";
-      var old = document.querySelector(".lang-note"); if(old) old.remove();
-      document.body.appendChild(note);
-      setTimeout(function(){ note.remove(); }, 4500);
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function(){
     initAnalytics();
     initSkipLink();
@@ -312,7 +281,6 @@
     initCountUp();
     initSpotlight();
     initFlow();
-    initSiteLang();
     initPWA();
     initTheme();
     initNav();
