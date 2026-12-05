@@ -974,6 +974,20 @@ function parseGcode(text, density){
     if(curaTime){ result.minutes = Math.round(parseInt(curaTime[1],10) / 60); result.source = result.source || "cura"; }
   }
 
+  /* Bambu Studio / OrcaSlicer: dosya sonundaki özet satırları */
+  if(result.weightG === null){
+    var bambuW = /;\s*total filament weight\s*\[g\]\s*[:=]\s*([\d.]+)/i.exec(text);
+    if(bambuW){ result.weightG = parseFloat(bambuW[1]); result.source = "bambu"; }
+  }
+  if(result.minutes === null){
+    var bambuT = /;\s*total estimated time\s*[:=]\s*([^\n\r;]+)/i.exec(text) ||
+                 /;\s*model printing time\s*[:=]\s*([^\n\r;]+)/i.exec(text);
+    if(bambuT){
+      var mb = parseDurationToMinutes(bambuT[1]);
+      if(mb !== null){ result.minutes = mb; result.source = result.source || "bambu"; }
+    }
+  }
+
   if(result.weightG === null){
     var s3dW = /;\s*filament weight\s*[:=]\s*([\d.]+)\s*g/i.exec(text);
     if(s3dW){ result.weightG = parseFloat(s3dW[1]); result.source = "simplify3d"; }
