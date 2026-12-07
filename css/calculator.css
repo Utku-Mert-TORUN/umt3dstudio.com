@@ -197,8 +197,6 @@ hr.div{border:none; border-top:1px solid var(--border); margin:14px 0;}
 .card{
   background:var(--surface);
   border-color:var(--border);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.2);
-  backdrop-filter:blur(var(--glass-blur)) saturate(1.2);
 }
 @media (max-width:860px){ .ticket{position:static;} }
 

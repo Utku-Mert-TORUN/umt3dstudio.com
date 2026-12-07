@@ -1016,3 +1016,16 @@ body{
   background-size: auto, auto, 260px 260px, 200px 200px;
   background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
+
+/* ---------------- deneme: sade premium kartlar (blur yok, yalnızca hover ışığı) ---------------- */
+.card, .feature-card, .step, .blog-card{ transition:border-color .35s ease, box-shadow .35s ease, transform .35s ease; }
+@media (hover:hover){
+  .card:hover, .feature-card:hover, .step:hover, .blog-card:hover{
+    border-color:color-mix(in srgb, var(--accent-2) 38%, var(--border));
+    box-shadow:0 0 0 1px color-mix(in srgb, var(--accent-2) 14%, transparent),
+               0 14px 30px -16px color-mix(in srgb, var(--accent-2) 50%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .card, .feature-card, .step, .blog-card{ transition:none; }
+}
