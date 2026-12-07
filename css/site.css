@@ -812,25 +812,6 @@ body{
 :root[data-theme="light"] .btn-primary, :root[data-theme="light"] .feature-card::before{ color:#fff; }
 :root[data-theme="light"] .btn-primary{ color:#fff; }
 
-/* ==========================================================================
-   Hafif tarama çizgisi (yalnızca koyu tema, animasyonsuz, tıklamayı engellemez)
-   ========================================================================== */
-@media (prefers-color-scheme: dark), (prefers-color-scheme: no-preference){
-  :root:not([data-theme="light"]) body::after{
-    content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
-    background:repeating-linear-gradient(to bottom, rgba(0,229,255,.035) 0px, rgba(0,229,255,.035) 1px, transparent 1px, transparent 3px);
-    opacity:.55; will-change:transform; transform:translateZ(0);
-  }
-}
-:root[data-theme="dark"] body::after{
-  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
-  background:repeating-linear-gradient(to bottom, rgba(0,229,255,.035) 0px, rgba(0,229,255,.035) 1px, transparent 1px, transparent 3px);
-  opacity:.55; will-change:transform; transform:translateZ(0);
-}
-@media (max-width:600px), (prefers-reduced-motion: reduce){
-  :root:not([data-theme="light"]) body::after, :root[data-theme="dark"] body::after{ display:none; }
-}
-:root[data-theme="light"] body::after{ display:none; }
 
 /* ==========================================================================
    Marka ikonu, ana ekran sahnesi (P2S yazıcı · logo · filament rulosu)
@@ -1016,3 +997,22 @@ select option, select optgroup{ background-color:#1B1F24; color:#E6E9EE; }
   :root:not([data-theme="dark"]) select option{ background-color:#FFFFFF; color:#0A192F; }
 }
 select{ color-scheme:inherit; }
+
+/* ==========================================================================
+   Arka plan: malzeme ve yazıcı sembolleri (çizgi yok)
+   ========================================================================== */
+:root{ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%238B93A1' stroke-width='2' stroke-linejoin='round' opacity='0.16'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2' stroke-linejoin='round' opacity='0.10'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
+}
+:root[data-theme="light"]{ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2' stroke-linejoin='round' opacity='0.10'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 12% -8%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(900px 560px at 92% 4%, var(--bg-glow-2), transparent 60%),
+    var(--bg-sym),
+    var(--noise);
+  background-size: auto, auto, 260px 260px, 200px 200px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
