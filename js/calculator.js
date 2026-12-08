@@ -721,7 +721,8 @@ var RESIN_PRINTERS = [
 
 /* ---------------- helpers ---------------- */
 function $(id){ return document.getElementById(id); }
-function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+/* Negatif değerler hesaplamaya girmesin (negatif toplam üretmesin) */
+function num(id){ var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
 function fmt(n, dec){
   dec = dec === undefined ? 2 : dec;
   if(!isFinite(n)) n = 0;
