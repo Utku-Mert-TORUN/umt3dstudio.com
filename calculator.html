@@ -315,8 +315,30 @@
             <div class="unit-wrap"><input type="number" id="platformFee" min="0" max="90" step="1" value="0"><span class="u">%</span></div>
           </div>
           <div class="field">
-            <label><span data-i18n="lblShippingFee">Kargo / paketleme</span></label>
+            <label><span data-i18n="lblShippingFee">Kargo</span></label>
             <div class="unit-wrap"><input type="number" id="shippingFee" min="0" step="5" value="0"><span class="u mono">₺</span></div>
+            <small class="muted-note" data-i18n="shippingFeeNote">Eski birleşik kargo/paketleme tutarın bu alanda korunur.</small>
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblPackagingFee">Paketleme maliyeti</span></label>
+            <div class="unit-wrap"><input type="number" id="packagingFee" min="0" step="1" value="0"><span class="u mono">₺</span></div>
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblMaintenanceRate">Makine bakım payı (saatlik)</span></label>
+            <div class="unit-wrap"><input type="number" id="maintenanceRate" min="0" step="1" value="0"><span class="u mono">₺/sa</span></div>
+          </div>
+        </div>
+        <div class="frow single marketplace-presets">
+          <div class="field">
+            <label for="marketplacePreset" data-i18n="marketplacePreset">Pazaryeri komisyon ayarları</label>
+            <div class="spool-use marketplace-controls">
+              <select id="marketplacePreset" aria-label="Pazaryeri komisyon ayarı"></select>
+              <input type="text" id="marketplacePresetName" maxlength="40" data-i18n-ph="marketplacePresetName" placeholder="Örn. Etsy">
+              <button class="btn btn-ghost hist-btn" id="marketplacePresetSave" type="button" data-i18n="marketplacePresetSave">Bu oranı kaydet</button>
+              <button class="btn btn-ghost hist-btn" id="marketplacePresetDelete" type="button" data-i18n="marketplacePresetDelete">Seçileni sil</button>
+            </div>
+            <small class="muted-note" data-i18n="marketplacePresetNote">Platform oranları değişebilir; kendi güncel oranını kaydet.</small>
+            <div class="muted-note" id="marketplacePresetMsg" role="status" aria-live="polite"></div>
           </div>
         </div>
         <div class="frow single">
@@ -377,6 +399,26 @@
               <input type="text" id="partName" placeholder="—">
             </div>
           </div>
+          <div class="frow">
+            <div class="field">
+              <label for="custEmail" data-i18n="lblCustEmail">Müşteri e-postası</label>
+              <input type="email" id="custEmail" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="custPhone" data-i18n="lblCustPhone">Müşteri telefonu</label>
+              <input type="tel" id="custPhone" autocomplete="tel">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="quoteValidityDays" data-i18n="lblQuoteValidity">Teklif geçerliliği (gün)</label>
+              <input type="number" id="quoteValidityDays" min="1" max="365" step="1" value="14">
+            </div>
+            <div class="field">
+              <label for="deliveryDays" data-i18n="lblDeliveryDays">Tahmini teslim süresi (gün)</label>
+              <input type="number" id="deliveryDays" min="1" max="365" step="1" value="7">
+            </div>
+          </div>
 
           <div class="frow single">
             <div class="field">
@@ -397,10 +439,13 @@
                 <img id="qLogo" alt="" hidden style="max-height:44px;max-width:150px;display:block;margin-bottom:8px;">
                 <div class="biz" id="qBiz">Umt3D Studio</div>
                 <div class="mono" style="font-size:11px; color:var(--muted); margin-top:2px;" id="qCust">—</div>
+                <div class="mono quote-contact" id="qContact"></div>
               </div>
               <div class="meta">
                 <div id="qDate">—</div>
                 <div id="qNo">—</div>
+                <div id="qValidUntil"></div>
+                <div id="qDelivery"></div>
               </div>
             </div>
             <div id="qPart" style="font-weight:700; margin-bottom:10px; font-size:14px;">—</div>
@@ -433,6 +478,7 @@
       <span id="histStats" class="muted-note"></span>
       <button class="btn btn-ghost hist-btn" id="csvHistBtn" data-i18n="csvHist">CSV indir</button>
     </div>
+    <input type="search" id="historySearch" class="record-search" data-i18n-ph="recordSearch" placeholder="Müşteri veya iş ara">
     <div id="historyList"></div>
   </div>
 
@@ -463,6 +509,18 @@
       <h2 data-i18n="ordTitle">Siparişler</h2>
       <button class="btn btn-primary hist-btn" id="orderAddBtn" data-i18n="ordAdd">Bu teklifi sipariş olarak kaydet</button>
     </div>
+    <div class="record-filters">
+      <input type="search" id="orderSearch" data-i18n-ph="recordSearch" placeholder="Müşteri veya iş ara">
+      <select id="orderStatusFilter" aria-label="Sipariş aşaması">
+        <option value="all" data-i18n="statusAll">Tümü</option>
+        <option value="quoted" data-i18n="orderQuoted">Teklif</option>
+        <option value="accepted" data-i18n="orderAccepted">Onaylandı</option>
+        <option value="production" data-i18n="orderProduction">Üretimde</option>
+        <option value="completed" data-i18n="orderCompleted">Tamamlandı</option>
+        <option value="cancelled" data-i18n="statusCancelled">İptal</option>
+      </select>
+    </div>
+    <div class="muted-note" id="orderMsg" role="status" aria-live="polite"></div>
     <div id="orderList"></div>
     <div class="batch-total"><span id="orderSummary">—</span></div>
   </div>
@@ -472,9 +530,11 @@
     <div id="spoolList"></div>
     <div class="spool-form">
       <input type="text" id="spoolName" aria-label="Makara adı" data-i18n-ph="spoolName" placeholder="Makara adı (örn. PLA Siyah)">
-      <input type="number" id="spoolGrams" aria-label="Başlangıç gramı" min="1" step="10" value="1000">
+      <input type="number" id="spoolGrams" aria-label="Başlangıç gramı" data-i18n-ph="spoolGrams" placeholder="Başlangıç gramı" min="1" step="10" value="1000">
+      <input type="number" id="spoolThreshold" aria-label="Düşük stok eşiği (gram)" data-i18n-ph="spoolThreshold" placeholder="Düşük stok eşiği (gram)" min="0" step="10" value="100">
       <button class="btn btn-ghost hist-btn" id="spoolAdd" data-i18n="spoolAdd">Makara ekle</button>
     </div>
+    <small class="muted-note" data-i18n="spoolThresholdNote">Eşik değerine inince düşük stok uyarısı gösterilir.</small>
     <div class="spool-use">
       <select id="spoolSelect" aria-label="Makara"></select>
       <button class="btn btn-primary hist-btn" id="spoolUse" data-i18n="spoolUse">Seçili makaradan bu baskıyı düş</button>

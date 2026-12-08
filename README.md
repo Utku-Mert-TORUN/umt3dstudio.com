@@ -21,6 +21,13 @@ tarayıcıda profile göre saklanır. Eski tek-profil ayarları ilk açılışta
 profiline taşınır. Teklif geçmişi, siparişler, makara takibi ve toplu liste profiller
 arasında ortak kullanılır.
 
+Teklifler PDF/yazdırma için müşteri iletişim bilgisi, geçerlilik ve tahmini teslim tarihi
+içerir. Siparişler müşteri ve üretim aşamasına göre aranabilir; sipariş tamamlandığında
+bağlı FDM makarasından filament bir kez düşülür. Düşük stok eşiği, makine bakım payı,
+ayrı paketleme gideri ve atölye bazlı kaydedilebilir pazaryeri komisyon oranları
+hesaplamaya dahildir. Yedekleme siparişleri de içerir ve 30 günde bir yerel yedek
+hatırlatması gösterir.
+
 ## Yerelde önizleme
 
 Çift tıklayıp doğrudan açabilirsin, ama en doğru sonuç için basit bir yerel sunucu

@@ -9,6 +9,9 @@ var STR = {
     cmpDiff:"Fark", cmpSame:"Aynı tutar",
     presetLbl:"Hazır ayar (örnek)", presetNone:"—", presetFigure:"Figür (hata %15, işçilik 30 dk)", presetBox:"Kutu (hata %10, işçilik 10 dk)", presetProto:"Prototip (hata %20, işçilik 15 dk)", presetLarge:"Büyük parça (hata %12, işçilik 20 dk)",
     ordTitle:"Siparişler", ordAdd:"Bu teklifi sipariş olarak kaydet", ordEmpty:"Henüz sipariş yok.", ordPaid:"Ödendi", ordOpen:"Açık alacak", ordDelete:"Siparişi sil", ordDue:"Teslim tarihi",
+    orderQuoted:"Teklif", orderAccepted:"Onaylandı", orderProduction:"Üretimde", orderCompleted:"Tamamlandı", orderStageLabel:"Sipariş aşaması", orderSearchEmpty:"Bu aramayla eşleşen sipariş yok.", orderNeedPart:"Siparişi kaydetmek için parça veya proje adını yaz.",
+    orderStockDone:"Sipariş tamamlandı; makara stoğundan filament düşüldü.", orderStockLow:"Makara stoğu yetersiz; kalan miktar 0 g olarak güncellendi.", orderStockNoSpool:"Sipariş tamamlandı ancak siparişe makara bağlanmamış.", orderStorageError:"Sipariş kaydedilemedi.",
+    spoolFdmOnly:"Makara stoğu yalnızca FDM baskılarında kullanılabilir.",
     csvBatch:"CSV indir", csvHist:"CSV indir", fxWarn:"Kur bilgisi bir haftadan eski ya da girilmemiş. Güncel kuru kontrol et.",
     histRemove:"Sil",
     workshopTitle:"Atölye profili",
@@ -31,12 +34,23 @@ var STR = {
     onboardingStep3:"Elektrik ve işletme maliyetlerini ayarla, ardından teklif oluştur.",
     onboardingTry:"Örnek G-code ile dene",
     spoolTitle:"Makara takibi", spoolName:"Makara adı (örn. PLA Siyah)", spoolGrams:"Başlangıç gramı", spoolAdd:"Makara ekle",
-    spoolUse:"Seçili makaradan bu baskıyı düş", spoolEmpty:"Henüz makara eklenmedi.", spoolDel:"Makarayı sil", spoolSel:"Makara",
+    spoolUse:"Seçili makaradan bu baskıyı düş", spoolEmpty:"Henüz makara eklenmedi.", spoolDel:"Makarayı sil", spoolSel:"Makara", spoolNoSelection:"Makara seç",
     spoolWarn:"Makara bu baskıdan az kaldı; kalan 0 g olarak işaretlendi.", spoolDone:"Gram düşüldü.",
+    spoolLow:"Düşük stok", spoolRemaining:"Stoktaki gramı düzenle", spoolThreshold:"Düşük stok eşiği (gram)", spoolThresholdNote:"Eşik değerine inince düşük stok uyarısı gösterilir.", spoolStorageError:"Makara stoğu kaydedilemedi.", spoolLimit:"En fazla 50 makara eklenebilir.",
     priceTitle:"Fiyat listesi (kendi fiyatların)", priceNote:"Değerleri değiştir ve kaydet; tüm hesaplar bu fiyatlarla yapılır. Varsayılana dönmek için sıfırla.",
     priceSave:"Kaydet", priceReset:"Varsayılana dön", priceSaved:"Kaydedildi",
-    backupTitle:"Yedekleme", backupNote:"Ayarların, geçmişin, toplu listen, fiyatların ve makaraların tek bir dosyaya kaydedilir. Hiçbir şey sunucuya gönderilmez.",
+    backupTitle:"Yedekleme", backupNote:"Ayarların, geçmişin, siparişlerin, toplu listen, fiyatların ve makaraların tek bir dosyaya kaydedilir. Hiçbir şey sunucuya gönderilmez.",
     backupExport:"Yedek indir", backupImport:"Yedek yükle", backupDone:"Yedek yüklendi, sayfa yenileniyor…", backupBad:"Bu dosya geçerli bir Umt3D yedeği değil.",
+    backupReminder:"Tarayıcıdaki verilerin kaybolmaması için düzenli olarak yedek indir.", backupLast:"Son yedek",
+    backupStorageError:"Yedek indirildi ancak hatırlatma tarihi kaydedilemedi.",
+    backupRestoreConfirm:"Yedek bu tarayıcıdaki ayar, geçmiş ve siparişlerin yerine yüklenecek. Devam edilsin mi?",
+    backupExported:"Yedek indirildi.", recordSearch:"Müşteri veya iş ara", recordSearchEmpty:"Eşleşen kayıt bulunamadı.",
+    marketplacePreset:"Pazaryeri komisyon ayarları", marketplacePresetName:"Örn. Etsy", marketplacePresetSave:"Bu oranı kaydet",
+    marketplacePresetDelete:"Seçileni sil", marketplacePresetNote:"Platform oranları değişebilir; kendi güncel oranını kaydet.",
+    marketplacePresetNone:"Kayıtlı ayar yok", marketplacePresetSaved:"Komisyon ayarı kaydedildi.", marketplacePresetDeleted:"Komisyon ayarı silindi.",
+    marketplacePresetNeedName:"Komisyon ayarı için bir ad yaz.", marketplacePresetInvalid:"Oranı 0 ile 90 arasında gir.",
+    lblCustEmail:"Müşteri e-postası", lblCustPhone:"Müşteri telefonu", lblQuoteValidity:"Teklif geçerliliği (gün)", lblDeliveryDays:"Tahmini teslim süresi (gün)",
+    quoteDate:"Tarih", quoteValidUntil:"Son geçerlilik", quoteDelivery:"Tahmini teslim",
     statusPending:"Bekliyor", statusAccepted:"Kabul", statusCancelled:"İptal", statusAll:"Tümü", histStatusLbl:"Teklif durumu", histStatsLbl:"Toplam",
     multiAdded:"Dosyalar toplu listeye eklendi.",
     btnPng:"🖼️ Görsel indir", pngKicker:"Baskı fiyat teklifi", logoLabel:"Logo (isteğe bağlı)", logoClear:"Logoyu kaldır",
@@ -69,11 +83,13 @@ var STR = {
     depToggle:"Yazıcı amortismanı ekle", depToggleSub:"Makine aşınma payını maliyete dahil et",
     lblPrinterCost:"Yazıcı maliyeti", lblLifetime:"Beklenen ömür", unitHours:"saat",
     lblMargin:"Kâr marjı", lblFx:"Döviz kuru (₺ başına)",
+    lblPackagingFee:"Paketleme maliyeti", lblMaintenanceRate:"Makine bakım payı (saatlik)",
+    shippingFeeNote:"Eski birleşik kargo/paketleme tutarın bu alanda korunur.",
     ticketTitle:"Maliyet Fişi", btnQuote:"Müşteri Teklifi Oluştur", savedMsg:"Ayarların kaydedildi",
     quoteHeadTitle:"Teklif Bilgileri", lblBizName:"İşletme adı", lblCustName:"Müşteri adı", lblPartName:"Parça / proje adı",
     btnCopy:"📋 Panoya Kopyala", footer:"Tüm hesaplamalar tarayıcında yapılır, hiçbir veri sunucuya gönderilmez.",
     rowMaterial:"Malzeme maliyeti", rowElec:"Elektrik maliyeti", rowFail:"Fire payı", rowPost:"Son işlem / işçilik",
-    rowDep:"Makine amortismanı", rowSubtotal:"Ara toplam (maliyet)", rowMargin:"Kâr marjı", rowShipping:"Kargo / paketleme", rowCommission:"Platform komisyonu (dahil)", lblPlatformFee:"Pazaryeri komisyonu", lblShippingFee:"Kargo / paketleme", donut_material:"Filament", donut_elec:"Elektrik", donut_other:"Diğer (fire, işçilik, amortisman)", donut_margin:"Kâr", donut_commission:"Platform komisyonu", rowTotal:"Müşteriye Fiyat",
+    rowDep:"Makine amortismanı", rowMaintenance:"Makine bakım payı", rowSubtotal:"Ara toplam (maliyet)", rowMargin:"Kâr marjı", rowShipping:"Kargo", rowPackaging:"Paketleme", rowCommission:"Platform komisyonu (dahil)", lblPlatformFee:"Pazaryeri komisyonu", lblShippingFee:"Kargo", donut_material:"Filament", donut_elec:"Elektrik", donut_other:"Diğer (fire, işçilik, bakım, amortisman)", donut_margin:"Kâr", donut_commission:"Platform komisyonu", rowTotal:"Müşteriye Fiyat",
     noFile:"Dosya tespit edilemedi, verileri elle gir.", fileOkWeight:"gram", fileOkTime:"süre",
     parsedBoth:"dosyadan okundu:", parsedPartial:"kısmen okundu, eksikleri elle tamamla:",
     parsedNone:"Bu dosyada tanınan bir slicer imzası bulunamadı. Gram ve süreyi elle girebilirsin.",
@@ -86,6 +102,9 @@ var STR = {
     cmpDiff:"Difference", cmpSame:"Same amount",
     presetLbl:"Quick preset (example)", presetNone:"—", presetFigure:"Figure (15% fail, 30 min labor)", presetBox:"Box (10% fail, 10 min labor)", presetProto:"Prototype (20% fail, 15 min labor)", presetLarge:"Large part (12% fail, 20 min labor)",
     ordTitle:"Orders", ordAdd:"Save this quote as an order", ordEmpty:"No orders yet.", ordPaid:"Paid", ordOpen:"Open receivables", ordDelete:"Delete order", ordDue:"Due date",
+    orderQuoted:"Quoted", orderAccepted:"Accepted", orderProduction:"In production", orderCompleted:"Completed", orderStageLabel:"Order stage", orderSearchEmpty:"No orders match this search.", orderNeedPart:"Enter a part or project name before saving the order.",
+    orderStockDone:"Order completed; filament deducted from spool inventory.", orderStockLow:"Not enough filament in spool; remaining stock set to 0 g.", orderStockNoSpool:"Order completed, but no spool was linked to the order.", orderStorageError:"Order could not be saved.",
+    spoolFdmOnly:"Spool inventory can only be used for FDM prints.",
     csvBatch:"Download CSV", csvHist:"Download CSV", fxWarn:"Exchange rate is older than a week or not entered. Please check the current rate.",
     histRemove:"Delete",
     workshopTitle:"Workshop profile",
@@ -108,12 +127,23 @@ var STR = {
     onboardingStep3:"Set electricity and business costs, then create a quote.",
     onboardingTry:"Try sample G-code",
     spoolTitle:"Spool tracking", spoolName:"Spool name (e.g. PLA Black)", spoolGrams:"Starting grams", spoolAdd:"Add spool",
-    spoolUse:"Deduct this print from selected spool", spoolEmpty:"No spools added yet.", spoolDel:"Delete spool", spoolSel:"Spool",
+    spoolUse:"Deduct this print from selected spool", spoolEmpty:"No spools added yet.", spoolDel:"Delete spool", spoolSel:"Spool", spoolNoSelection:"Select a spool",
     spoolWarn:"Spool had less than this print; remaining set to 0 g.", spoolDone:"Grams deducted.",
+    spoolLow:"Low stock", spoolRemaining:"Edit remaining grams", spoolThreshold:"Low-stock threshold (grams)", spoolThresholdNote:"A low-stock warning appears at or below this threshold.", spoolStorageError:"Spool inventory could not be saved.", spoolLimit:"You can track up to 50 spools.",
     priceTitle:"Price list (your prices)", priceNote:"Edit the values and save; all calculations use them. Reset to go back to defaults.",
     priceSave:"Save", priceReset:"Reset to defaults", priceSaved:"Saved",
-    backupTitle:"Backup", backupNote:"Your settings, history, batch list, prices and spools are saved into one file. Nothing is sent to a server.",
+    backupTitle:"Backup", backupNote:"Your settings, history, orders, batch list, prices and spools are saved into one file. Nothing is sent to a server.",
     backupExport:"Download backup", backupImport:"Restore backup", backupDone:"Backup restored, reloading…", backupBad:"This file is not a valid Umt3D backup.",
+    backupReminder:"Download a backup regularly to protect data stored in this browser.", backupLast:"Last backup",
+    backupStorageError:"The backup downloaded, but its reminder date could not be saved.",
+    backupRestoreConfirm:"This backup will replace settings, history and orders in this browser. Continue?",
+    backupExported:"Backup downloaded.", recordSearch:"Search customer or job", recordSearchEmpty:"No matching records.",
+    marketplacePreset:"Marketplace fee presets", marketplacePresetName:"e.g. Etsy", marketplacePresetSave:"Save this rate",
+    marketplacePresetDelete:"Delete selected", marketplacePresetNote:"Platform fees can change; save your current rate.",
+    marketplacePresetNone:"No saved presets", marketplacePresetSaved:"Fee preset saved.", marketplacePresetDeleted:"Fee preset deleted.",
+    marketplacePresetNeedName:"Enter a name for this fee preset.", marketplacePresetInvalid:"Enter a rate between 0 and 90.",
+    lblCustEmail:"Customer email", lblCustPhone:"Customer phone", lblQuoteValidity:"Quote validity (days)", lblDeliveryDays:"Estimated delivery (days)",
+    quoteDate:"Date", quoteValidUntil:"Valid until", quoteDelivery:"Estimated delivery",
     statusPending:"Pending", statusAccepted:"Accepted", statusCancelled:"Cancelled", statusAll:"All", histStatusLbl:"Quote status", histStatsLbl:"Total",
     multiAdded:"Files added to the batch list.",
     btnPng:"🖼️ Download image", pngKicker:"Printing price quote", logoLabel:"Logo (optional)", logoClear:"Remove logo",
@@ -146,11 +176,13 @@ var STR = {
     depToggle:"Add printer depreciation", depToggleSub:"Include machine wear in the cost",
     lblPrinterCost:"Printer cost", lblLifetime:"Expected lifetime", unitHours:"hours",
     lblMargin:"Profit margin", lblFx:"Exchange rate (per ₺)",
+    lblPackagingFee:"Packaging cost", lblMaintenanceRate:"Machine maintenance reserve (per hour)",
+    shippingFeeNote:"Existing combined shipping/packaging amounts stay in this field.",
     ticketTitle:"Cost Ticket", btnQuote:"Create Customer Quote", savedMsg:"Settings saved",
     quoteHeadTitle:"Quote Details", lblBizName:"Business name", lblCustName:"Customer name", lblPartName:"Part / project name",
     btnCopy:"📋 Copy to Clipboard", footer:"All calculations run in your browser — no data is sent anywhere.",
     rowMaterial:"Material cost", rowElec:"Electricity cost", rowFail:"Failure allowance", rowPost:"Post-processing / labor",
-    rowDep:"Machine depreciation", rowSubtotal:"Subtotal (cost)", rowMargin:"Profit margin", rowShipping:"Shipping / packaging", rowCommission:"Platform fee (incl.)", lblPlatformFee:"Marketplace fee", lblShippingFee:"Shipping / packaging", donut_material:"Filament", donut_elec:"Electricity", donut_other:"Other (waste, labor, depreciation)", donut_margin:"Profit", donut_commission:"Platform fee", rowTotal:"Customer Price",
+    rowDep:"Machine depreciation", rowMaintenance:"Machine maintenance reserve", rowSubtotal:"Subtotal (cost)", rowMargin:"Profit margin", rowShipping:"Shipping", rowPackaging:"Packaging", rowCommission:"Platform fee (incl.)", lblPlatformFee:"Marketplace fee", lblShippingFee:"Shipping", donut_material:"Filament", donut_elec:"Electricity", donut_other:"Other (waste, labor, maintenance, depreciation)", donut_margin:"Profit", donut_commission:"Platform fee", rowTotal:"Customer Price",
     noFile:"Couldn't detect file data, enter values manually.", fileOkWeight:"grams", fileOkTime:"time",
     parsedBoth:"read from file:", parsedPartial:"partially read, fill in the rest manually:",
     parsedNone:"No recognized slicer signature found in this file. You can enter weight and time manually.",
@@ -559,6 +591,7 @@ var STORE_KEY = "umt3d_calc_profile_v1";
 var WORKSHOPS_KEY = "umt3d_workshops_v1";
 var workshopProfiles = [];
 var activeWorkshopId = "";
+var marketplaceFeePresets = [];
 function loadLegacyProfile(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
@@ -656,6 +689,9 @@ function saveProfile(){
       failRate: $("failRate").value, postProcess: $("postProcess").value,
       minPrice: $("minPrice").value, vatRate: $("vatRate").value,
       platformFee: $("platformFee").value, shippingFee: $("shippingFee").value,
+      packagingFee: $("packagingFee").value, maintenanceRate: $("maintenanceRate").value,
+      marketplaceFeePresets: marketplaceFeePresets,
+      quoteValidityDays: $("quoteValidityDays").value, deliveryDays: $("deliveryDays").value,
       laborRate: $("laborRate").value, margin: $("margin").value,
       depToggle: $("depToggle").checked, printerCost: $("printerCost").value,
       lifetimeHours: $("lifetimeHours").value, fxRates: fxRates,
@@ -1571,7 +1607,8 @@ $("depToggle").addEventListener("change", function(){
 
 /* ---------------- live recalculation ---------------- */
 var allInputs = ["weight","density","filPrice","watt","resinVol","resinPrice","resinWatt","resinConsumables",
-  "hours","minutes","elecPrice","failRate","postProcess","laborRate","laborTime","printerCost","lifetimeHours","margin","platformFee","shippingFee"];
+  "hours","minutes","elecPrice","failRate","postProcess","laborRate","laborTime","printerCost","lifetimeHours","margin",
+  "platformFee","shippingFee","packagingFee","maintenanceRate"];
 allInputs.forEach(function(id){
   $(id).addEventListener("input", function(){ render(); scheduleSave(); });
 });
@@ -1645,8 +1682,10 @@ function render(){
     depTRY = (printerCost / lifetime) * totalHours;
   }
 
+  var maintenanceTRY = Math.max(0, num("maintenanceRate")) * totalHours;
   var shippingTRY = Math.max(0, num("shippingFee"));
-  var subtotalTRY = baseCostTRY + failCostTRY + postTotalTRY + depTRY + shippingTRY;
+  var packagingTRY = Math.max(0, num("packagingFee"));
+  var subtotalTRY = baseCostTRY + failCostTRY + postTotalTRY + depTRY + maintenanceTRY + shippingTRY + packagingTRY;
   var marginPct = num("margin") / 100;
   var marginTRY = subtotalTRY * marginPct;
   var totalTRY = subtotalTRY + marginTRY;
@@ -1689,9 +1728,11 @@ function render(){
   fxOk = addLine("rowFail", failCostTRY) && fxOk;
   if(postTotalTRY > 0) fxOk = addLine("rowPost", postTotalTRY) && fxOk;
   if(depTRY > 0) fxOk = addLine("rowDep", depTRY) && fxOk;
+  if(maintenanceTRY > 0) fxOk = addLine("rowMaintenance", maintenanceTRY) && fxOk;
   fxOk = addLine("rowSubtotal", subtotalTRY, {sub:true}) && fxOk;
   fxOk = addLine("rowMargin", marginTRY, {sub:true}) && fxOk;
   if(shippingTRY > 0) fxOk = addLine("rowShipping", shippingTRY, {sub:true}) && fxOk;
+  if(packagingTRY > 0) fxOk = addLine("rowPackaging", packagingTRY, {sub:true}) && fxOk;
   if(commissionTRY > 0) fxOk = addLine("rowCommission", commissionTRY, {sub:true}) && fxOk;
   if(vatTRY > 0){
     fxOk = addLine("rowTotal", totalTRY, {sub:true}) && fxOk;
@@ -1718,9 +1759,9 @@ function render(){
 
   window.__lastCalc = {
     materialCostTRY:materialCostTRY, elecCostTRY:elecCostTRY, failCostTRY:failCostTRY,
-    postTotalTRY:postTotalTRY, depTRY:depTRY, subtotalTRY:subtotalTRY, marginTRY:marginTRY, totalTRY:totalTRY,
-    vatTRY:vatTRY, grandTRY:grandTRY, minApplied:minApplied, shippingTRY:shippingTRY, commissionTRY:commissionTRY,
-    parts:{material:materialCostTRY, elec:elecCostTRY, other:consumablesTRY+failCostTRY+postTotalTRY+depTRY+shippingTRY, margin:marginTRY, commission:commissionTRY}
+    postTotalTRY:postTotalTRY, depTRY:depTRY, maintenanceTRY:maintenanceTRY, subtotalTRY:subtotalTRY, marginTRY:marginTRY, totalTRY:totalTRY,
+    vatTRY:vatTRY, grandTRY:grandTRY, minApplied:minApplied, shippingTRY:shippingTRY, packagingTRY:packagingTRY, commissionTRY:commissionTRY,
+    parts:{material:materialCostTRY, elec:elecCostTRY, other:consumablesTRY+failCostTRY+postTotalTRY+depTRY+maintenanceTRY+shippingTRY+packagingTRY, margin:marginTRY, commission:commissionTRY}
   };
   renderComparison();
   renderDonut(window.__lastCalc.parts);
@@ -1740,8 +1781,11 @@ $("quoteBtn").addEventListener("click", function(){
     sec.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
 });
-["bizName","custName","partName"].forEach(function(id){
-  $(id).addEventListener("input", updateQuoteIfOpen);
+["bizName","custName","partName","custEmail","custPhone","quoteValidityDays","deliveryDays"].forEach(function(id){
+  $(id).addEventListener("input", function(){
+    updateQuoteIfOpen();
+    if(id === "bizName" || id === "quoteValidityDays" || id === "deliveryDays") scheduleSave();
+  });
 });
 
 function updateQuoteIfOpen(){
@@ -1749,11 +1793,21 @@ function updateQuoteIfOpen(){
   var calc = window.__lastCalc;
   if(!calc) return;
   var sym = symbolFor(currency);
+  var now = new Date();
+  var validDays = Math.min(365, Math.max(1, parseInt($("quoteValidityDays").value, 10) || 14));
+  var deliveryDays = Math.min(365, Math.max(1, parseInt($("deliveryDays").value, 10) || 7));
+  var validUntil = new Date(now.getTime());
+  var deliveryDate = new Date(now.getTime());
+  validUntil.setDate(validUntil.getDate() + validDays);
+  deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
   $("qBiz").textContent = $("bizName").value || "Umt3D Studio";
   $("qCust").textContent = ($("custName").value || "—") ;
+  $("qContact").textContent = [$("custEmail").value.trim(), $("custPhone").value.trim()].filter(Boolean).join(" · ");
   $("qPart").textContent = $("partName").value || (lang==="tr" ? "İsimsiz proje" : "Untitled project");
-  $("qDate").textContent = new Date().toLocaleDateString(t("dateLocale"));
+  $("qDate").textContent = t("quoteDate") + ": " + now.toLocaleDateString(t("dateLocale"));
   $("qNo").textContent = "#" + new Date().getFullYear() + "-" + String(quoteCounter).padStart(3,"0");
+  $("qValidUntil").textContent = t("quoteValidUntil") + ": " + validUntil.toLocaleDateString(t("dateLocale"));
+  $("qDelivery").textContent = t("quoteDelivery") + ": " + deliveryDate.toLocaleDateString(t("dateLocale"));
 
   var rows = $("qRows");
   rows.innerHTML = "";
@@ -1764,8 +1818,6 @@ function updateQuoteIfOpen(){
     r.innerHTML = "<span>"+label+"</span><span class=\"mono\">"+sym+" "+fmt(conv.value,2)+"</span>";
     rows.appendChild(r);
   }
-  row(t("rowSubtotal"), calc.subtotalTRY);
-  row(t("rowMargin"), calc.marginTRY);
   if(calc.vatTRY > 0){
     row(t("rowTotal"), calc.totalTRY);
     row(t("rowVat"), calc.vatTRY);
@@ -1780,18 +1832,28 @@ function buildQuoteText(calc){
   var biz = $("bizName").value || "Umt3D Studio";
   var cust = $("custName").value || "—";
   var part = $("partName").value || (lang==="tr" ? "İsimsiz proje" : "Untitled project");
-  var dateStr = new Date().toLocaleDateString(t("dateLocale"));
+  var now = new Date();
+  var validDays = Math.min(365, Math.max(1, parseInt($("quoteValidityDays").value, 10) || 14));
+  var deliveryDays = Math.min(365, Math.max(1, parseInt($("deliveryDays").value, 10) || 7));
+  var validUntil = new Date(now.getTime());
+  var deliveryDate = new Date(now.getTime());
+  validUntil.setDate(validUntil.getDate() + validDays);
+  deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
   var no = "#" + new Date().getFullYear() + "-" + String(quoteCounter).padStart(3,"0");
   var lines = [
     biz,
     (lang==="tr"?"Müşteri: ":"Customer: ") + cust,
     (lang==="tr"?"Proje: ":"Project: ") + part,
-    dateStr + "  " + no,
+    t("quoteDate") + ": " + now.toLocaleDateString(t("dateLocale")) + "  " + no,
+    t("quoteValidUntil") + ": " + validUntil.toLocaleDateString(t("dateLocale")),
+    t("quoteDelivery") + ": " + deliveryDate.toLocaleDateString(t("dateLocale")),
     "---------------------------",
-    t("rowSubtotal") + ": " + sym + " " + fmt(fx(calc.subtotalTRY).value,2),
-    t("rowMargin") + ": " + sym + " " + fmt(fx(calc.marginTRY).value,2),
-    t("rowTotal") + ": " + sym + " " + fmt(fx(calc.totalTRY).value,2)
   ];
+  var email = $("custEmail").value.trim();
+  var phone = $("custPhone").value.trim();
+  if(email) lines.splice(2, 0, (lang==="tr"?"E-posta: ":"Email: ") + email);
+  if(phone) lines.splice(2, 0, (lang==="tr"?"Telefon: ":"Phone: ") + phone);
+  lines.push(t("rowTotal") + ": " + sym + " " + fmt(fx(calc.totalTRY).value,2));
   if(calc.vatTRY > 0){
     lines.push(t("rowVat") + ": " + sym + " " + fmt(fx(calc.vatTRY).value,2));
     lines.push(t("rowGrand") + ": " + sym + " " + fmt(fx(calc.grandTRY).value,2));
@@ -1849,6 +1911,59 @@ $("tplSelect").addEventListener("change", function(){
   render();
   saveProfile();
 });
+function renderMarketplacePresets(){
+  var select = $("marketplacePreset");
+  if(!select) return;
+  select.innerHTML = "";
+  var empty = document.createElement("option");
+  empty.value = "";
+  empty.textContent = t("marketplacePresetNone");
+  select.appendChild(empty);
+  marketplaceFeePresets.forEach(function(preset){
+    var option = document.createElement("option");
+    option.value = preset.id;
+    option.textContent = preset.name + " (" + preset.rate + "%)";
+    select.appendChild(option);
+  });
+}
+function initMarketplacePresets(){
+  renderMarketplacePresets();
+  $("marketplacePreset").addEventListener("change", function(){
+    var selectedId = $("marketplacePreset").value;
+    var preset = marketplaceFeePresets.find(function(item){ return item.id === selectedId; });
+    if(!preset) return;
+    $("platformFee").value = preset.rate;
+    $("marketplacePresetName").value = preset.name;
+    render();
+    saveProfile();
+  });
+  $("marketplacePresetSave").addEventListener("click", function(){
+    var name = $("marketplacePresetName").value.trim().slice(0, 40);
+    var rate = Number($("platformFee").value);
+    var status = $("marketplacePresetMsg");
+    if(!name){ status.textContent = t("marketplacePresetNeedName"); return; }
+    if(!isFinite(rate) || rate < 0 || rate > 90){ status.textContent = t("marketplacePresetInvalid"); return; }
+    var existing = marketplaceFeePresets.find(function(item){ return item.name.toLocaleLowerCase() === name.toLocaleLowerCase(); });
+    if(existing) existing.rate = rate;
+    else{
+      existing = {id:"fee-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8), name:name, rate:rate};
+      marketplaceFeePresets.push(existing);
+    }
+    renderMarketplacePresets();
+    $("marketplacePreset").value = existing.id;
+    saveProfile();
+    status.textContent = t("marketplacePresetSaved");
+  });
+  $("marketplacePresetDelete").addEventListener("click", function(){
+    var id = $("marketplacePreset").value;
+    if(!id) return;
+    marketplaceFeePresets = marketplaceFeePresets.filter(function(item){ return item.id !== id; });
+    renderMarketplacePresets();
+    $("marketplacePresetName").value = "";
+    saveProfile();
+    $("marketplacePresetMsg").textContent = t("marketplacePresetDeleted");
+  });
+}
 
 /* ---------------- malzeme karşılaştırması (FDM) ---------------- */
 function renderComparison(){
@@ -1875,7 +1990,8 @@ function renderComparison(){
 
 /* ---------------- ayar anlık görüntüsü (geçmiş + paylaşım bağlantısı) ---------------- */
 var SNAP_IDS = ["weight","density","filPrice","watt","hours","minutes","elecPrice","failRate","postProcess",
-  "laborRate","laborTime","margin","minPrice","vatRate","platformFee","shippingFee","printerCost","lifetimeHours","resinVol","resinPrice","resinWatt","resinConsumables"];
+  "laborRate","laborTime","margin","minPrice","vatRate","platformFee","shippingFee","packagingFee","maintenanceRate",
+  "printerCost","lifetimeHours","resinVol","resinPrice","resinWatt","resinConsumables"];
 var SNAP_SELECTS = ["material","printer","resinPrinter","resinMaterial"];
 function takeSnapshot(){
   var s = {mode: mode, color: selectedColor, brand: $("materialBrand") ? $("materialBrand").value : "",
@@ -1948,6 +2064,7 @@ function renderHistory(){
   if(!box) return;
   var all = loadHistory();
   var f = $("histFilter") ? $("histFilter").value : "all";
+  var query = $("historySearch") ? $("historySearch").value.trim().toLocaleLowerCase() : "";
   var counts = {pending:0, accepted:0, cancelled:0};
   all.forEach(function(it){ var st = it.status || "pending"; counts[st] = (counts[st] || 0) + 1; });
   if($("histStats")){
@@ -1956,12 +2073,14 @@ function renderHistory(){
   }
   box.innerHTML = "";
   var rows = all.map(function(it, i){ return {it: it, i: i}; }).filter(function(x){
-    return f === "all" || (x.it.status || "pending") === f;
+    var statusMatches = f === "all" || (x.it.status || "pending") === f;
+    var searchable = [x.it.customer, x.it.part, x.it.email, x.it.phone].filter(Boolean).join(" ").toLocaleLowerCase();
+    return statusMatches && (!query || searchable.indexOf(query) !== -1);
   });
   if(!rows.length){
     var empty = document.createElement("div");
     empty.className = "muted-note";
-    empty.textContent = t("histEmpty");
+    empty.textContent = query ? t("recordSearchEmpty") : t("histEmpty");
     box.appendChild(empty);
     return;
   }
@@ -1975,7 +2094,7 @@ function renderHistory(){
     name.textContent = item.part || "—";
     var meta = document.createElement("span");
     meta.className = "mono";
-    meta.textContent = item.date + " · " + item.label;
+    meta.textContent = [item.customer, item.date, item.label].filter(Boolean).join(" · ");
     info.appendChild(name);
     info.appendChild(meta);
     var amt = document.createElement("div");
@@ -2024,6 +2143,9 @@ $("histSaveBtn").addEventListener("click", function(){
   list.unshift({
     date: new Date().toLocaleDateString(t("dateLocale")),
     part: $("partName") ? $("partName").value : "",
+    customer: $("custName") ? $("custName").value : "",
+    email: $("custEmail") ? $("custEmail").value : "",
+    phone: $("custPhone") ? $("custPhone").value : "",
     label: mode === "fdm" ? "FDM" : "RESIN",
     amount: symbolFor(currency) + " " + fmt(fx(calc.grandTRY).value, 2),
     snap: takeSnapshot(),
@@ -2298,11 +2420,31 @@ $("priceReset").addEventListener("click", function(){
 /* ---------------- makara takibi ---------------- */
 var SPOOL_KEY = "umt3d_spools_v1";
 function loadSpools(){
-  try{ var a = JSON.parse(localStorage.getItem(SPOOL_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+  try{
+    var a = JSON.parse(localStorage.getItem(SPOOL_KEY) || "[]");
+    if(!Array.isArray(a)) return [];
+    return a.filter(function(spool){ return spool && typeof spool === "object"; }).map(function(spool, index){
+      var initial = Math.max(0, Number(spool.initial) || 0);
+      var threshold = Number(spool.threshold);
+      return {
+        id: typeof spool.id === "string" && spool.id ? spool.id : "legacy-spool-" + index,
+        name: String(spool.name || ""),
+        initial: initial,
+        remaining: Math.max(0, Number(spool.remaining) || 0),
+        threshold: isFinite(threshold) && threshold >= 0 ? threshold : 100
+      };
+    });
+  }
   catch(e){ return []; }
 }
 function saveSpools(a){
-  try{ localStorage.setItem(SPOOL_KEY, JSON.stringify(a.slice(0, 50))); }catch(e){ /* ignore */ }
+  try{
+    localStorage.setItem(SPOOL_KEY, JSON.stringify(a.slice(0, 50)));
+    return true;
+  }catch(e){
+    if($("spoolMsg")) $("spoolMsg").textContent = t("spoolStorageError");
+    return false;
+  }
 }
 function renderSpools(){
   var box = $("spoolList");
@@ -2312,6 +2454,10 @@ function renderSpools(){
   var prev = sel.value;
   sel.innerHTML = "";
   box.innerHTML = "";
+  var placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = t("spoolNoSelection");
+  sel.appendChild(placeholder);
   if(!list.length){
     var empty = document.createElement("div");
     empty.className = "muted-note";
@@ -2320,11 +2466,12 @@ function renderSpools(){
   }
   list.forEach(function(s, i){
     var o = document.createElement("option");
-    o.value = String(i);
+    o.value = s.id;
     o.textContent = s.name + " (" + Math.round(s.remaining) + " g)";
     sel.appendChild(o);
     var row = document.createElement("div");
-    row.className = "spool-row";
+    var isLow = s.remaining <= s.threshold;
+    row.className = "spool-row" + (isLow ? " is-low" : "");
     var info = document.createElement("div");
     info.className = "spool-info";
     var nm = document.createElement("strong");
@@ -2334,12 +2481,35 @@ function renderSpools(){
     amt.textContent = Math.round(s.remaining) + " / " + Math.round(s.initial) + " g";
     info.appendChild(nm);
     info.appendChild(amt);
+    if(isLow){
+      var warning = document.createElement("span");
+      warning.className = "spool-low-warning";
+      warning.textContent = t("spoolLow") + " · " + Math.round(s.threshold) + " g";
+      info.appendChild(warning);
+    }
     var bar = document.createElement("div");
     bar.className = "spool-bar";
     var fill = document.createElement("i");
     var pct = s.initial > 0 ? Math.max(0, Math.min(100, s.remaining / s.initial * 100)) : 0;
     fill.style.width = pct + "%";
     bar.appendChild(fill);
+    var remaining = document.createElement("input");
+    remaining.type = "number";
+    remaining.min = "0";
+    remaining.step = "1";
+    remaining.value = String(s.remaining);
+    remaining.className = "spool-remaining";
+    remaining.setAttribute("aria-label", t("spoolRemaining") + ": " + s.name);
+    remaining.addEventListener("change", function(){
+      var value = Number(remaining.value);
+      if(!isFinite(value) || value < 0){ remaining.value = String(s.remaining); return; }
+      var spools = loadSpools();
+      var target = spools.find(function(item){ return item.id === s.id; });
+      if(!target) return;
+      target.remaining = value;
+      if(!saveSpools(spools)){ renderSpools(); return; }
+      renderSpools();
+    });
     var del = document.createElement("button");
     del.className = "btn btn-ghost hist-btn";
     del.type = "button";
@@ -2348,30 +2518,43 @@ function renderSpools(){
     del.addEventListener("click", function(){
       var a = loadSpools();
       a.splice(i, 1);
-      saveSpools(a);
+      if(!saveSpools(a)) return;
       renderSpools();
     });
     row.appendChild(info);
     row.appendChild(bar);
+    row.appendChild(remaining);
     row.appendChild(del);
     box.appendChild(row);
   });
-  if(prev && sel.querySelector('option[value="' + prev + '"]')) sel.value = prev;
+  if(prev && list.some(function(spool){ return spool.id === prev; })) sel.value = prev;
+  if(list.length) saveSpools(list);
 }
 $("spoolAdd").addEventListener("click", function(){
   var name = ($("spoolName").value || "").trim();
   var grams = parseFloat($("spoolGrams").value);
+  var threshold = parseFloat($("spoolThreshold").value);
   if(!name || !(grams > 0)) return;
   var a = loadSpools();
-  a.push({name: name, initial: grams, remaining: grams});
-  saveSpools(a);
+  if(a.length >= 50){ $("spoolMsg").textContent = t("spoolLimit"); return; }
+  a.push({
+    id:"spool-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    name: name, initial: grams, remaining: grams,
+    threshold: isFinite(threshold) && threshold >= 0 ? threshold : 100
+  });
+  if(!saveSpools(a)) return;
   $("spoolName").value = "";
   renderSpools();
 });
 $("spoolUse").addEventListener("click", function(){
+  if(mode !== "fdm"){
+    $("spoolMsg").textContent = t("spoolFdmOnly");
+    return;
+  }
   var a = loadSpools();
-  var idx = $("spoolSelect").value;
-  if(idx === "" || !a[idx]) return;
+  var spoolId = $("spoolSelect").value;
+  var idx = a.findIndex(function(spool){ return spool.id === spoolId; });
+  if(idx < 0) return;
   var w = num("weight");
   var msg = $("spoolMsg");
   if(a[idx].remaining < w){
@@ -2381,13 +2564,51 @@ $("spoolUse").addEventListener("click", function(){
     a[idx].remaining = a[idx].remaining - w;
     msg.textContent = t("spoolDone");
   }
-  saveSpools(a);
+  if(!saveSpools(a)) return;
   renderSpools();
 });
+function deductSpoolForOrder(order){
+  if(order.mode !== "fdm" || !(Number(order.weightG) > 0)) return false;
+  if(!order.spoolId){
+    $("orderMsg").textContent = t("orderStockNoSpool");
+    return false;
+  }
+  var spools = loadSpools();
+  var spool = spools.find(function(item){ return item.id === order.spoolId; });
+  if(!spool){
+    $("orderMsg").textContent = t("orderStockNoSpool");
+    return false;
+  }
+  var weight = Number(order.weightG);
+  var insufficient = spool.remaining < weight;
+  spool.remaining = Math.max(0, spool.remaining - weight);
+  order.stockDeducted = true;
+  if(!saveSpools(spools)){
+    order.stockDeducted = false;
+    $("orderMsg").textContent = t("spoolStorageError");
+    return false;
+  }
+  renderSpools();
+  $("spoolMsg").textContent = insufficient ? t("spoolWarn") : t("orderStockDone");
+  $("orderMsg").textContent = insufficient ? t("orderStockLow") : t("orderStockDone");
+  return true;
+}
 
 /* ---------------- yedekleme ---------------- */
-var BACKUP_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1","umt3d_logo_v1","umt3d_theme"];
-var BACKUP_JSON_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1"];
+var BACKUP_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1","umt3d_orders_v1","umt3d_logo_v1","umt3d_theme"];
+var BACKUP_JSON_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1","umt3d_orders_v1"];
+var BACKUP_LAST_KEY = "umt3d_backup_last_exported_v1";
+function updateBackupReminder(){
+  var status = $("backupMsg");
+  if(!status) return;
+  var last = 0;
+  try{ last = Number(localStorage.getItem(BACKUP_LAST_KEY)) || 0; }catch(e){ last = 0; }
+  var lastDate = last ? new Date(last) : null;
+  var isDue = !lastDate || isNaN(lastDate.getTime()) || Date.now() - lastDate.getTime() >= 30 * 24 * 60 * 60 * 1000;
+  status.textContent = isDue
+    ? t("backupReminder") + (lastDate && !isNaN(lastDate.getTime()) ? " " + t("backupLast") + ": " + lastDate.toLocaleDateString(t("dateLocale")) + "." : "")
+    : t("backupLast") + ": " + lastDate.toLocaleDateString(t("dateLocale"));
+}
 function exportBackupJSON(){
   var data = {};
   BACKUP_KEYS.forEach(function(k){
@@ -2401,18 +2622,34 @@ function importBackupJSON(text){
   var obj = JSON.parse(text);
   if(!obj || obj.app !== "umt3d-studio" || !obj.data || typeof obj.data !== "object") throw new Error("bad-backup");
   var keys = Object.keys(obj.data).filter(function(k){ return BACKUP_KEYS.indexOf(k) >= 0; });
+  if(!keys.length) throw new Error("bad-backup");
   keys.forEach(function(k){
     if(typeof obj.data[k] !== "string") throw new Error("bad-backup");
     if(BACKUP_JSON_KEYS.indexOf(k) >= 0) JSON.parse(obj.data[k]);
   });
-  keys.forEach(function(k){ localStorage.setItem(k, obj.data[k]); });
-  if(keys.indexOf(WORKSHOPS_KEY) < 0 && keys.indexOf(STORE_KEY) >= 0){
-    var active = getActiveWorkshop();
-    if(active){
-      active.settings = JSON.parse(obj.data[STORE_KEY]);
-      active.prices = obj.data[PRICE_KEY] ? JSON.parse(obj.data[PRICE_KEY]) : {};
-      saveWorkshopCollection();
+  var previous = {};
+  BACKUP_KEYS.forEach(function(k){ previous[k] = localStorage.getItem(k); });
+  try{
+    BACKUP_KEYS.forEach(function(k){
+      if(keys.indexOf(k) >= 0) localStorage.setItem(k, obj.data[k]);
+      else localStorage.removeItem(k);
+    });
+    if(keys.indexOf(WORKSHOPS_KEY) < 0 && keys.indexOf(STORE_KEY) >= 0){
+      var legacySettings = JSON.parse(obj.data[STORE_KEY]);
+      var legacyPrices = keys.indexOf("umt3d_prices_v1") >= 0 ? JSON.parse(obj.data["umt3d_prices_v1"]) : {};
+      localStorage.setItem(WORKSHOPS_KEY, JSON.stringify({
+        activeId:"default",
+        profiles:[{id:"default", name:"Atölyem", settings:legacySettings, prices:legacyPrices}]
+      }));
     }
+  }catch(e){
+    BACKUP_KEYS.forEach(function(k){
+      try{
+        if(previous[k] === null) localStorage.removeItem(k);
+        else localStorage.setItem(k, previous[k]);
+      }catch(restoreError){ /* keep original import error */ }
+    });
+    throw e;
   }
   return keys.length;
 }
@@ -2424,10 +2661,21 @@ $("backupExport").addEventListener("click", function(){
   document.body.appendChild(a);
   a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  try{
+    localStorage.setItem(BACKUP_LAST_KEY, String(Date.now()));
+    $("backupMsg").textContent = t("backupExported");
+    setTimeout(updateBackupReminder, 2500);
+  }catch(e){
+    $("backupMsg").textContent = t("backupStorageError");
+  }
 });
 $("backupImportFile").addEventListener("change", function(){
   var f = $("backupImportFile").files && $("backupImportFile").files[0];
   if(!f) return;
+  if(!window.confirm(t("backupRestoreConfirm"))){
+    $("backupImportFile").value = "";
+    return;
+  }
   var r = new FileReader();
   r.onload = function(){
     try{
@@ -2441,6 +2689,9 @@ $("backupImportFile").addEventListener("change", function(){
   r.readAsText(f);
 });
 if($("histFilter")) $("histFilter").addEventListener("change", renderHistory);
+if($("historySearch")) $("historySearch").addEventListener("input", renderHistory);
+if($("orderSearch")) $("orderSearch").addEventListener("input", renderOrders);
+if($("orderStatusFilter")) $("orderStatusFilter").addEventListener("change", renderOrders);
 
 /* Test ve gelişmiş kullanım için saf yardımcılar (yalnızca okunur) */
 window.Umt3D = {
@@ -2542,31 +2793,79 @@ function loadOrders(){
   catch(e){ return []; }
 }
 function saveOrders(a){
-  try{ localStorage.setItem(ORDER_KEY, JSON.stringify(a.slice(0, 200))); }catch(e){ /* ignore */ }
+  try{
+    localStorage.setItem(ORDER_KEY, JSON.stringify(a.slice(0, 200)));
+    return true;
+  }catch(e){
+    if($("orderMsg")) $("orderMsg").textContent = t("orderStorageError");
+    return false;
+  }
 }
 function renderOrders(){
   var box = $("orderList");
   if(!box) return;
   var list = loadOrders();
   var sym = symbolFor(currency);
+  var statusFilter = $("orderStatusFilter") ? $("orderStatusFilter").value : "all";
+  var query = $("orderSearch") ? $("orderSearch").value.trim().toLocaleLowerCase() : "";
   box.innerHTML = "";
-  if(!list.length){
+  var rows = list.map(function(order, index){ return {order:order, index:index}; }).filter(function(entry){
+    var status = entry.order.status || "quoted";
+    var statusMatches = statusFilter === "all" || status === statusFilter;
+    var searchable = [entry.order.customer, entry.order.part, entry.order.email, entry.order.phone].filter(Boolean).join(" ").toLocaleLowerCase();
+    return statusMatches && (!query || searchable.indexOf(query) !== -1);
+  });
+  if(!rows.length){
     var e = document.createElement("div");
     e.className = "muted-note";
-    e.textContent = t("ordEmpty");
+    e.textContent = list.length ? t("orderSearchEmpty") : t("ordEmpty");
     box.appendChild(e);
   }
   var open = 0;
-  list.forEach(function(o, i){
-    if(!o.paid) open += o.totalTRY;
+  var statusCounts = {quoted:0, accepted:0, production:0, completed:0, cancelled:0};
+  list.forEach(function(order){
+    var status = order.status || "quoted";
+    statusCounts[status] = (statusCounts[status] || 0) + 1;
+    if(!order.paid && status !== "cancelled") open += Number(order.totalTRY) || 0;
+  });
+  rows.forEach(function(entry){
+    var o = entry.order, i = entry.index;
+    var status = o.status || "quoted";
     var row = document.createElement("div");
-    row.className = "order-row" + (o.paid ? " is-paid" : "");
+    row.className = "order-row" + (o.paid ? " is-paid" : "") + (status === "cancelled" ? " is-cancelled" : "");
     var info = document.createElement("div");
     info.className = "order-info";
     var nm = document.createElement("strong"); nm.textContent = (o.customer || "—") + " · " + (o.part || "—");
-    var meta = document.createElement("span"); meta.className = "mono"; meta.textContent = o.date + (o.due ? " · " + t("ordDue") + ": " + o.due : "");
+    var meta = document.createElement("span"); meta.className = "mono";
+    meta.textContent = [o.date, o.email, o.phone, o.due ? t("ordDue") + ": " + o.due : ""].filter(Boolean).join(" · ");
     info.appendChild(nm); info.appendChild(meta);
-    var amt = document.createElement("div"); amt.className = "mono hist-amt"; amt.textContent = sym + " " + fmt(fx(o.totalTRY).value, 2);
+    var amt = document.createElement("div"); amt.className = "mono hist-amt"; amt.textContent = sym + " " + fmt(fx(Number(o.totalTRY) || 0).value, 2);
+    var stage = document.createElement("select"); stage.className = "order-status"; stage.setAttribute("aria-label", t("orderStageLabel"));
+    [["quoted","orderQuoted"],["accepted","orderAccepted"],["production","orderProduction"],["completed","orderCompleted"],["cancelled","statusCancelled"]].forEach(function(optionData){
+      var option = document.createElement("option");
+      option.value = optionData[0]; option.textContent = t(optionData[1]); option.selected = status === optionData[0];
+      stage.appendChild(option);
+    });
+    stage.addEventListener("change", function(){
+      var orders = loadOrders();
+      var order = orders[i];
+      if(!order) return;
+      var previousStatus = order.status || "quoted";
+      var spoolsBefore = null;
+      var stockChanged = false;
+      order.status = stage.value;
+      if(order.status === "completed" && !order.stockDeducted){
+        spoolsBefore = loadSpools();
+        stockChanged = deductSpoolForOrder(order);
+      }
+      if(!saveOrders(orders)){
+        order.status = previousStatus;
+        if(stockChanged){ saveSpools(spoolsBefore); renderSpools(); }
+        renderOrders();
+        return;
+      }
+      renderOrders();
+    });
     var paid = document.createElement("label"); paid.className = "order-paid";
     var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!o.paid;
     cb.addEventListener("change", function(){ var a = loadOrders(); if(a[i]){ a[i].paid = cb.checked; saveOrders(a); renderOrders(); } });
@@ -2576,24 +2875,38 @@ function renderOrders(){
     due.addEventListener("change", function(){ var a = loadOrders(); if(a[i]){ a[i].dueISO = due.value; a[i].due = due.value; saveOrders(a); renderOrders(); } });
     var del = document.createElement("button"); del.className = "btn btn-ghost hist-btn"; del.type = "button"; del.textContent = "✕"; del.setAttribute("aria-label", t("ordDelete"));
     del.addEventListener("click", function(){ var a = loadOrders(); a.splice(i, 1); saveOrders(a); renderOrders(); });
-    row.appendChild(info); row.appendChild(amt); row.appendChild(paid); row.appendChild(due); row.appendChild(del);
+    row.appendChild(info); row.appendChild(amt); row.appendChild(stage); row.appendChild(paid); row.appendChild(due); row.appendChild(del);
     box.appendChild(row);
   });
-  $("orderSummary").textContent = t("ordOpen") + ": " + sym + " " + fmt(fx(open).value, 2);
+  $("orderSummary").textContent = t("ordOpen") + ": " + sym + " " + fmt(fx(open).value, 2) +
+    " · " + t("orderProduction") + ": " + statusCounts.production +
+    " · " + t("orderCompleted") + ": " + statusCounts.completed;
 }
 $("orderAddBtn").addEventListener("click", function(){
   var calc = window.__lastCalc;
   if(!calc) return;
+  if(!($("partName").value || "").trim()){
+    $("orderMsg").textContent = t("orderNeedPart");
+    if($("quoteSection").hidden) $("quoteBtn").click();
+    $("partName").focus();
+    return;
+  }
   var a = loadOrders();
   a.unshift({
     date: new Date().toLocaleDateString(t("dateLocale")),
     customer: ($("custName").value || "").trim(),
+    email: ($("custEmail").value || "").trim(),
+    phone: ($("custPhone").value || "").trim(),
     part: ($("partName").value || "").trim(),
     totalTRY: calc.grandTRY,
     due: "", dueISO: "",
-    paid: false
+    paid: false,
+    status:"quoted",
+    mode:mode,
+    weightG:mode === "fdm" ? num("weight") : 0,
+    spoolId:mode === "fdm" ? $("spoolSelect").value : ""
   });
-  saveOrders(a);
+  if(saveOrders(a)) $("orderMsg").textContent = "";
   renderOrders();
 });
 
@@ -2628,9 +2941,9 @@ $("csvBatchBtn").addEventListener("click", function(){
 $("csvHistBtn").addEventListener("click", function(){
   var list = loadHistory();
   if(!list.length) return;
-  var rows = [["Tarih", "Parça", "Mod", "Tutar", "Durum", "Toplam (TRY)"]];
+  var rows = [["Tarih", "Müşteri", "E-posta", "Telefon", "Parça", "Mod", "Tutar", "Durum", "Toplam (TRY)"]];
   list.forEach(function(it){
-    rows.push([it.date, it.part, it.label, it.amount, it.status || "pending", typeof it.total === "number" ? fmt(it.total, 2) : ""]);
+    rows.push([it.date, it.customer, it.email, it.phone, it.part, it.label, it.amount, it.status || "pending", typeof it.total === "number" ? fmt(it.total, 2) : ""]);
   });
   downloadText("umt3d-teklif-gecmisi.csv", toCsv(rows));
 });
@@ -2668,6 +2981,16 @@ function init(){
       if(saved.minPrice !== undefined) $("minPrice").value = saved.minPrice;
       if(saved.platformFee !== undefined) $("platformFee").value = saved.platformFee;
       if(saved.shippingFee !== undefined) $("shippingFee").value = saved.shippingFee;
+      if(saved.packagingFee !== undefined) $("packagingFee").value = saved.packagingFee;
+      if(saved.maintenanceRate !== undefined) $("maintenanceRate").value = saved.maintenanceRate;
+      if(saved.quoteValidityDays !== undefined) $("quoteValidityDays").value = saved.quoteValidityDays;
+      if(saved.deliveryDays !== undefined) $("deliveryDays").value = saved.deliveryDays;
+      if(Array.isArray(saved.marketplaceFeePresets)){
+        marketplaceFeePresets = saved.marketplaceFeePresets.filter(function(item){
+          return item && typeof item.id === "string" && typeof item.name === "string" && isFinite(Number(item.rate)) &&
+            Number(item.rate) >= 0 && Number(item.rate) <= 90;
+        }).map(function(item){ return {id:item.id, name:item.name.slice(0, 40), rate:Number(item.rate)}; });
+      }
       if(saved.vatRate !== undefined) $("vatRate").value = saved.vatRate;
       if(saved.depToggle){ $("depToggle").checked = true; $("depFields").hidden = false; }
       if(saved.printerCost) $("printerCost").value = saved.printerCost;
@@ -2698,7 +3021,9 @@ function init(){
   updateUnitsLabels();
   applyI18n();
   initWorkshopControls();
+  initMarketplacePresets();
   initOnboarding();
+  updateBackupReminder();
   render();
 }
 init();
