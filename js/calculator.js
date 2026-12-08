@@ -74,7 +74,7 @@ var STR = {
     lblFilPrice:"Filament fiyatı", lblWatt:"Yazıcı gücü", lblResinVol:"Reçine hacmi", lblResinPrice:"Reçine fiyatı",
     lblResinWatt:"Yazıcı + UV küvet gücü", lblConsumables:"Sarf malzeme (IPA, eldiven vb.)",
     lblResinMaterial:"Reçine türü", lblResinPrinter:"Reçine yazıcısı",
-    lblBrand:"Marka (opsiyonel)", brandPh:"örn. eSUN, Polymaker, Prusament, Bambu Lab",
+    lblBrand:"Marka (opsiyonel)", brandPh:"örn. eSUN, Polymaker, Prusament, Bambu Lab", brandOther:"Diğer marka / listede yok",
     lblColor:"Renk",
     lblTime:"Baskı süresi", unitH:"sa", unitM:"dk", lblElec:"Elektrik birim fiyatı",
     h3t:"İşletme maliyetleri", h3s:"Bu bölüm tarayıcında saklanır, bir daha girmen gerekmez.",
@@ -167,7 +167,7 @@ var STR = {
     lblFilPrice:"Filament price", lblWatt:"Printer power", lblResinVol:"Resin volume", lblResinPrice:"Resin price",
     lblResinWatt:"Printer + UV tank power", lblConsumables:"Consumables (IPA, gloves, etc.)",
     lblResinMaterial:"Resin type", lblResinPrinter:"Resin printer",
-    lblBrand:"Brand (optional)", brandPh:"e.g. eSUN, Polymaker, Prusament, Bambu Lab",
+    lblBrand:"Brand (optional)", brandPh:"e.g. eSUN, Polymaker, Prusament, Bambu Lab", brandOther:"Other brand / not listed",
     lblColor:"Color",
     lblTime:"Print time", unitH:"h", unitM:"min", lblElec:"Electricity rate",
     h3t:"Business costs", h3s:"This section is saved in your browser — you won't need to enter it again.",
@@ -697,7 +697,7 @@ function saveProfile(){
       lifetimeHours: $("lifetimeHours").value, fxRates: fxRates,
       bizName: $("bizName") ? $("bizName").value : "", material: $("material").value,
       printer: $("printer").value, resinPrice: $("resinPrice").value,
-      materialBrand: $("materialBrand") ? $("materialBrand").value : "",
+      materialBrand: selectedMaterialBrand(),
       color: selectedColor,
       resinMaterial: $("resinMaterial") ? $("resinMaterial").value : "",
       resinPrinter: $("resinPrinter") ? $("resinPrinter").value : ""
@@ -864,6 +864,42 @@ var MATERIALS = [
   {id:"wood", tr:"Ahşap Dolgulu (PLA değil)", en:"Wood-fill (non-PLA base)", density:1.15, price:900},
   {id:"custom_fdm", tr:"Özel / Diğer", en:"Custom / Other", density:1.24, price:700}
 ];
+
+var FILAMENT_BRANDS = [
+  "3D-Fuel", "3D4Makers", "3DJAKE", "3DXTech", "AddNorth", "AMOLEN", "Anycubic", "Aurarum",
+  "AzureFilm", "Bambu Lab", "BASF Ultrafuse", "BCN3D", "CC3D", "ColorFabb", "Comgrow",
+  "Creality", "Devil Design", "Duramic 3D", "Elegoo", "eSUN", "Eryone", "FiberForce",
+  "Fiberlogy", "Filamix", "Fillamentum", "Flashforge", "FormFutura", "Geeetech",
+  "Giantarm", "GST3D", "Hatchbox", "IC3D", "Inland", "JAYO", "Kingroon", "Kexcelled",
+  "MatterHackers", "NinjaTek", "Nobufil", "Overture", "Polymaker", "Porima", "Prusament",
+  "Proto-pasta", "Raise3D", "Recreus", "Reflow", "SainSmart", "Sakata 3D",
+  "Smart Materials 3D", "Spectrum", "SUNLU", "Taulman3D", "Tinmorry", "Ultimaker",
+  "Verbatim", "Winkle", "ZIRO"
+];
+var CUSTOM_BRAND_VALUE = "__custom_brand__";
+function selectedMaterialBrand(){
+  if(!$("materialBrand")) return "";
+  return $("materialBrand").value === CUSTOM_BRAND_VALUE
+    ? ($("customMaterialBrand").value || "").trim()
+    : $("materialBrand").value;
+}
+function setMaterialBrand(value){
+  var brand = String(value || "").trim();
+  var select = $("materialBrand");
+  var custom = $("customMaterialBrand");
+  if(!select || !custom) return;
+  if(FILAMENT_BRANDS.indexOf(brand) !== -1){
+    select.value = brand;
+    custom.value = "";
+  }else if(brand){
+    select.value = CUSTOM_BRAND_VALUE;
+    custom.value = brand;
+  }else{
+    select.value = "";
+    custom.value = "";
+  }
+  custom.hidden = select.value !== CUSTOM_BRAND_VALUE;
+}
 
 var RESIN_MATERIALS = [
   {id:"standard", tr:"Standart Reçine", en:"Standard Resin", price:1400},
@@ -1077,6 +1113,26 @@ function symbolFor(code){
 }
 
 function populateSelects(){
+  var savedBrand = selectedMaterialBrand();
+  var brandSel = $("materialBrand");
+  brandSel.innerHTML = "";
+  var noBrand = document.createElement("option");
+  noBrand.value = "";
+  noBrand.textContent = "—";
+  brandSel.appendChild(noBrand);
+  FILAMENT_BRANDS.forEach(function(brand){
+    var option = document.createElement("option");
+    option.value = brand;
+    option.textContent = brand;
+    brandSel.appendChild(option);
+  });
+  var customBrand = document.createElement("option");
+  customBrand.value = CUSTOM_BRAND_VALUE;
+  customBrand.setAttribute("data-i18n", "brandOther");
+  customBrand.textContent = t("brandOther");
+  brandSel.appendChild(customBrand);
+  setMaterialBrand(savedBrand);
+
   var matSel = $("material");
   matSel.innerHTML = "";
   MATERIALS.forEach(function(m){
@@ -1357,6 +1413,14 @@ $("printer").addEventListener("change", function(){
   if(opt && opt.dataset.w) $("watt").value = opt.dataset.w;
   render();
 });
+$("materialBrand").addEventListener("change", function(){
+  var custom = $("customMaterialBrand");
+  custom.hidden = $("materialBrand").value !== CUSTOM_BRAND_VALUE;
+  if(!custom.hidden) custom.focus();
+  else custom.value = "";
+  render();
+  scheduleSave();
+});
 if($("resinMaterial")){
   $("resinMaterial").addEventListener("change", function(){
     var m = RESIN_MATERIALS.find(function(x){ return x.id === $("resinMaterial").value; });
@@ -1371,7 +1435,7 @@ if($("resinPrinter")){
     render();
   });
 }
-["filPrice","watt","resinWatt","resinPrice","materialBrand"].forEach(function(id){
+["filPrice","watt","resinWatt","resinPrice","customMaterialBrand"].forEach(function(id){
   var el = $(id);
   if(!el) return;
   el.addEventListener("input", function(){ el.dataset.touched = "1"; render(); scheduleSave(); });
@@ -1660,7 +1724,7 @@ function render(){
   if(curColor){
     badgeHtml += '<span class="badge"><span class="badge-swatch" style="background:'+curColor.hex+'"></span>'+(lang==="tr"?curColor.tr:curColor.en)+'</span>';
   }
-  var brandVal = $("materialBrand") ? $("materialBrand").value.trim() : "";
+  var brandVal = selectedMaterialBrand();
   if(brandVal){
     badgeHtml += '<span class="badge">'+brandVal+'</span>';
   }
@@ -1859,7 +1923,7 @@ function buildQuoteText(calc){
     lines.push(t("rowGrand") + ": " + sym + " " + fmt(fx(calc.grandTRY).value,2));
   }
   var curColor = COLORS.find(function(c){ return c.id === selectedColor; });
-  var brandVal = $("materialBrand") ? $("materialBrand").value.trim() : "";
+  var brandVal = selectedMaterialBrand();
   var specLine = (curColor ? (lang==="tr"?"Renk: ":"Color: ") + (lang==="tr"?curColor.tr:curColor.en) : "") +
     (brandVal ? "  ·  " + (lang==="tr"?"Marka: ":"Brand: ") + brandVal : "");
   if(specLine) lines.splice(4, 0, specLine);
@@ -1994,7 +2058,7 @@ var SNAP_IDS = ["weight","density","filPrice","watt","hours","minutes","elecPric
   "printerCost","lifetimeHours","resinVol","resinPrice","resinWatt","resinConsumables"];
 var SNAP_SELECTS = ["material","printer","resinPrinter","resinMaterial"];
 function takeSnapshot(){
-  var s = {mode: mode, color: selectedColor, brand: $("materialBrand") ? $("materialBrand").value : "",
+  var s = {mode: mode, color: selectedColor, brand: selectedMaterialBrand(),
            dep: $("depToggle").checked, sel: {}, val: {}};
   SNAP_SELECTS.forEach(function(id){ if($(id)) s.sel[id] = $(id).value; });
   SNAP_IDS.forEach(function(id){ if($(id)) s.val[id] = $(id).value; });
@@ -2007,7 +2071,7 @@ function applySnapshot(s){
       if($(id)){ $(id).value = s.sel[id]; $(id).dispatchEvent(new Event("change")); }
     });
     Object.keys(s.val || {}).forEach(function(id){ if($(id)) $(id).value = s.val[id]; });
-    if($("materialBrand")) $("materialBrand").value = s.brand || "";
+    setMaterialBrand(s.brand || "");
     if(s.color) selectedColor = s.color;
     $("depToggle").checked = !!s.dep;
     $("depFields").hidden = !s.dep;
@@ -3000,7 +3064,7 @@ function init(){
       if(saved.resinPrice) $("resinPrice").value = saved.resinPrice;
       if(saved.material){ $("material").value = saved.material; $("material").dispatchEvent(new Event("change")); }
       if(saved.printer){ $("printer").value = saved.printer; $("printer").dispatchEvent(new Event("change")); }
-      if(saved.materialBrand && $("materialBrand")){ $("materialBrand").value = saved.materialBrand; $("materialBrand").dataset.touched = "1"; }
+      if(saved.materialBrand) setMaterialBrand(saved.materialBrand);
       if(saved.color){ selectedColor = saved.color; }
       if(saved.resinMaterial && $("resinMaterial")){ $("resinMaterial").value = saved.resinMaterial; }
       if(saved.resinPrinter && $("resinPrinter")){ $("resinPrinter").value = saved.resinPrinter; $("resinPrinter").dispatchEvent(new Event("change")); }

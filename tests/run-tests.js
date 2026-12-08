@@ -44,6 +44,38 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     }));
     check('Eski ayarlar varsayılan atölye profiline taşınır', migrated.name === 'Atölyem' && migrated.electricity === '3.25' && migrated.profiles === 1, migrated);
 
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('umt3d_workshops_v1'));
+      state.profiles.find(profile => profile.id === state.activeId).settings.materialBrand = 'Eski Özel Marka';
+      localStorage.setItem('umt3d_workshops_v1', JSON.stringify(state));
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    check('Önceki serbest metin marka ayarı korunur',
+      await page.locator('#materialBrand').inputValue() === '__custom_brand__' &&
+      await page.locator('#customMaterialBrand').inputValue() === 'Eski Özel Marka');
+
+    const brandOptions = await page.locator('#materialBrand option').allTextContents();
+    check('Filament markaları açılır listeden seçilebilir',
+      brandOptions.includes('eSUN') && brandOptions.includes('Polymaker') && brandOptions.length > 50, {count:brandOptions.length});
+    await page.locator('#materialBrand').selectOption('eSUN');
+    await page.waitForFunction(() => {
+      const state = JSON.parse(localStorage.getItem('umt3d_workshops_v1'));
+      return state.profiles.find(profile => profile.id === state.activeId).settings.materialBrand === 'eSUN';
+    });
+    await page.locator('#materialBrand').selectOption('__custom_brand__');
+    await page.locator('#customMaterialBrand').fill('Yerel Filament Markası');
+    await page.waitForFunction(() => {
+      const state = JSON.parse(localStorage.getItem('umt3d_workshops_v1'));
+      return state.profiles.find(profile => profile.id === state.activeId).settings.materialBrand === 'Yerel Filament Markası';
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    check('Listede olmayan özel marka yeniden yüklemede korunur',
+      await page.locator('#materialBrand').inputValue() === '__custom_brand__' &&
+      await page.locator('#customMaterialBrand').inputValue() === 'Yerel Filament Markası');
+    await page.locator('#materialBrand').selectOption('eSUN');
+
     const defaultWorkshop = await page.locator('#workshopSelect').inputValue();
     await page.locator('#workshopName').fill('Deneme Atölyesi');
     await Promise.all([

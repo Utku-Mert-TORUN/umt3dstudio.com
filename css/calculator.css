@@ -114,6 +114,7 @@
   font-size:14px; line-height:1.4; color:var(--fg);
   transition:border-color .15s, box-shadow .15s;
 }
+#customMaterialBrand{margin-top:8px;}
 .field select:hover, .field input:hover{ border-color:color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .field select:focus, .field input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
 .unit-wrap{position:relative;}
