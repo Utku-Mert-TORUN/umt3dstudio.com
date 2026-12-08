@@ -16,6 +16,11 @@ js/calculator.js    Hesaplama mantığı, G-code okuma, teklif oluşturma
 favicon.ico
 ```
 
+Hesaplayıcıdaki atölye profilleri ile hesaplama ayarları ve özel malzeme fiyatları
+tarayıcıda profile göre saklanır. Eski tek-profil ayarları ilk açılışta “Atölyem”
+profiline taşınır. Teklif geçmişi, siparişler, makara takibi ve toplu liste profiller
+arasında ortak kullanılır.
+
 ## Yerelde önizleme
 
 Çift tıklayıp doğrudan açabilirsin, ama en doğru sonuç için basit bir yerel sunucu

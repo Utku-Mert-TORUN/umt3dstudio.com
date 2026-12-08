@@ -204,7 +204,9 @@
       bar.remove();
       try{ localStorage.setItem(KEY, "1"); }catch(e){ /* ignore */ }
     });
-    document.body.appendChild(bar);
+    var header = document.querySelector(".site-header");
+    if(header) header.insertAdjacentElement("afterend", bar);
+    else document.body.prepend(bar);
   }
 
   /* Rakamlar görünür olunca sayarak gelir */

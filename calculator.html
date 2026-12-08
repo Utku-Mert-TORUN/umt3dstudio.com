@@ -77,6 +77,42 @@
     <p data-i18n="heroSub">G-code dosyanı sürükle, malzeme ve yazıcını seç — gram, süre ve watt bilgisini sen yazmana gerek kalmadan dolduralım. Geri kalan ayarları bir kez gir, tarayıcın hatırlasın.</p>
   </div>
 
+  <section class="card workshop-panel" aria-labelledby="workshopTitle">
+    <div class="workshop-head">
+      <div>
+        <h2 id="workshopTitle" data-i18n="workshopTitle">Atölye profili</h2>
+        <p class="muted-note" data-i18n="workshopNote">Ayarlar ve malzeme fiyatları profile göre saklanır. Geçmiş, siparişler ve makaralar ortak kalır.</p>
+      </div>
+      <div class="field">
+        <label for="workshopSelect" data-i18n="workshopSelect">Atölye seç</label>
+        <select id="workshopSelect" aria-label="Atölye profili"></select>
+      </div>
+    </div>
+    <div class="workshop-controls">
+      <div class="field">
+        <label for="workshopName" data-i18n="workshopName">Atölye adı</label>
+        <input type="text" id="workshopName" maxlength="48" autocomplete="off">
+      </div>
+      <div class="workshop-actions">
+        <button class="btn btn-primary hist-btn" id="workshopNew" type="button" data-i18n="workshopNew">Bu ayarlarla yeni profil</button>
+        <button class="btn btn-ghost hist-btn" id="workshopRename" type="button" data-i18n="workshopRename">Adı kaydet</button>
+        <button class="btn btn-ghost hist-btn" id="workshopDelete" type="button" data-i18n="workshopDelete">Profili sil</button>
+      </div>
+    </div>
+    <div class="muted-note" id="workshopStatus" role="status" aria-live="polite"></div>
+  </section>
+
+  <details class="card onboarding-guide" id="onboardingGuide">
+    <summary data-i18n="onboardingTitle">İlk kez mi kullanıyorsun? Hızlı başlangıç</summary>
+    <p class="muted-note" data-i18n="onboardingIntro">Üç adımda ilk maliyetini ve teklifini hazırla.</p>
+    <ol>
+      <li data-i18n="onboardingStep1">G-code dosyanı yükle veya örnek dosyayla dene.</li>
+      <li data-i18n="onboardingStep2">Baskı türünü, malzemeyi ve yazıcını seç; gram ve süreyi kontrol et.</li>
+      <li data-i18n="onboardingStep3">Elektrik ve işletme maliyetlerini ayarla, ardından teklif oluştur.</li>
+    </ol>
+    <button class="btn btn-ghost hist-btn" id="guideTrySample" type="button" data-i18n="onboardingTry">Örnek G-code ile dene</button>
+  </details>
+
   <div class="grid">
     <div class="left">
 

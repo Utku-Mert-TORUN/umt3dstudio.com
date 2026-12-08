@@ -11,6 +11,25 @@ var STR = {
     ordTitle:"Siparişler", ordAdd:"Bu teklifi sipariş olarak kaydet", ordEmpty:"Henüz sipariş yok.", ordPaid:"Ödendi", ordOpen:"Açık alacak", ordDelete:"Siparişi sil", ordDue:"Teslim tarihi",
     csvBatch:"CSV indir", csvHist:"CSV indir", fxWarn:"Kur bilgisi bir haftadan eski ya da girilmemiş. Güncel kuru kontrol et.",
     histRemove:"Sil",
+    workshopTitle:"Atölye profili",
+    workshopNote:"Ayarlar ve malzeme fiyatları profile göre saklanır. Geçmiş, siparişler ve makaralar ortak kalır.",
+    workshopSelect:"Atölye seç",
+    workshopName:"Atölye adı",
+    workshopNew:"Bu ayarlarla yeni profil",
+    workshopRename:"Adı kaydet",
+    workshopDelete:"Profili sil",
+    workshopNeedName:"Profil için bir ad yaz.",
+    workshopDuplicate:"Bu ad başka bir profilde kullanılıyor.",
+    workshopSaved:"Atölye profili kaydedildi.",
+    workshopDeleteConfirm:"Bu atölye profilini silmek istediğine emin misin?",
+    workshopLast:"Son atölye profili silinemez.",
+    workshopStorageError:"Profil bu tarayıcıya kaydedilemedi.",
+    onboardingTitle:"İlk kez mi kullanıyorsun? Hızlı başlangıç",
+    onboardingIntro:"Üç adımda ilk maliyetini ve teklifini hazırla.",
+    onboardingStep1:"G-code dosyanı yükle veya örnek dosyayla dene.",
+    onboardingStep2:"Baskı türünü, malzemeyi ve yazıcını seç; gram ve süreyi kontrol et.",
+    onboardingStep3:"Elektrik ve işletme maliyetlerini ayarla, ardından teklif oluştur.",
+    onboardingTry:"Örnek G-code ile dene",
     spoolTitle:"Makara takibi", spoolName:"Makara adı (örn. PLA Siyah)", spoolGrams:"Başlangıç gramı", spoolAdd:"Makara ekle",
     spoolUse:"Seçili makaradan bu baskıyı düş", spoolEmpty:"Henüz makara eklenmedi.", spoolDel:"Makarayı sil", spoolSel:"Makara",
     spoolWarn:"Makara bu baskıdan az kaldı; kalan 0 g olarak işaretlendi.", spoolDone:"Gram düşüldü.",
@@ -69,6 +88,25 @@ var STR = {
     ordTitle:"Orders", ordAdd:"Save this quote as an order", ordEmpty:"No orders yet.", ordPaid:"Paid", ordOpen:"Open receivables", ordDelete:"Delete order", ordDue:"Due date",
     csvBatch:"Download CSV", csvHist:"Download CSV", fxWarn:"Exchange rate is older than a week or not entered. Please check the current rate.",
     histRemove:"Delete",
+    workshopTitle:"Workshop profile",
+    workshopNote:"Settings and material prices are saved per profile. History, orders and spools stay shared.",
+    workshopSelect:"Select workshop",
+    workshopName:"Workshop name",
+    workshopNew:"New profile from these settings",
+    workshopRename:"Save name",
+    workshopDelete:"Delete profile",
+    workshopNeedName:"Enter a name for the profile.",
+    workshopDuplicate:"That name is already in use.",
+    workshopSaved:"Workshop profile saved.",
+    workshopDeleteConfirm:"Delete this workshop profile?",
+    workshopLast:"The last workshop profile cannot be deleted.",
+    workshopStorageError:"The profile could not be saved in this browser.",
+    onboardingTitle:"New here? Quick start",
+    onboardingIntro:"Prepare your first cost estimate and quote in three steps.",
+    onboardingStep1:"Upload a G-code file or try the sample.",
+    onboardingStep2:"Choose the print type, material and printer; check the weight and time.",
+    onboardingStep3:"Set electricity and business costs, then create a quote.",
+    onboardingTry:"Try sample G-code",
     spoolTitle:"Spool tracking", spoolName:"Spool name (e.g. PLA Black)", spoolGrams:"Starting grams", spoolAdd:"Add spool",
     spoolUse:"Deduct this print from selected spool", spoolEmpty:"No spools added yet.", spoolDel:"Delete spool", spoolSel:"Spool",
     spoolWarn:"Spool had less than this print; remaining set to 0 g.", spoolDone:"Grams deducted.",
@@ -518,11 +556,97 @@ function applyI18n(){
 
 /* ---------------- storage ---------------- */
 var STORE_KEY = "umt3d_calc_profile_v1";
-function loadProfile(){
+var WORKSHOPS_KEY = "umt3d_workshops_v1";
+var workshopProfiles = [];
+var activeWorkshopId = "";
+function loadLegacyProfile(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
     return raw ? JSON.parse(raw) : null;
   }catch(e){ return null; }
+}
+function getWorkshop(id){
+  return workshopProfiles.find(function(profile){ return profile.id === id; }) || null;
+}
+function getActiveWorkshop(){
+  return getWorkshop(activeWorkshopId);
+}
+function saveWorkshopCollection(){
+  try{
+    localStorage.setItem(WORKSHOPS_KEY, JSON.stringify({
+      activeId: activeWorkshopId,
+      profiles: workshopProfiles
+    }));
+    return true;
+  }catch(e){ return false; }
+}
+function loadWorkshops(){
+  var stored = null;
+  try{
+    var raw = localStorage.getItem(WORKSHOPS_KEY);
+    stored = raw ? JSON.parse(raw) : null;
+  }catch(e){ stored = null; }
+
+  if(stored && Array.isArray(stored.profiles)){
+    workshopProfiles = stored.profiles.filter(function(profile){
+      return profile && typeof profile.id === "string" && typeof profile.name === "string" &&
+        profile.settings && typeof profile.settings === "object" && !Array.isArray(profile.settings);
+    }).map(function(profile){
+      return {
+        id: profile.id,
+        name: profile.name.slice(0, 48),
+        settings: profile.settings,
+        prices: profile.prices && typeof profile.prices === "object" && !Array.isArray(profile.prices) ? profile.prices : {}
+      };
+    });
+  }
+
+  if(workshopProfiles.length){
+    activeWorkshopId = workshopProfiles.some(function(profile){ return profile.id === stored.activeId; })
+      ? stored.activeId
+      : workshopProfiles[0].id;
+    try{
+      if(localStorage.getItem("umt3d_prices_v1") === null){
+        localStorage.setItem("umt3d_prices_v1", JSON.stringify(getActiveWorkshop().prices));
+      }
+    }catch(e){ /* storage unavailable */ }
+    return;
+  }
+
+  var prices = {};
+  try{
+    var legacyPrices = JSON.parse(localStorage.getItem("umt3d_prices_v1") || "{}");
+    if(legacyPrices && typeof legacyPrices === "object" && !Array.isArray(legacyPrices)) prices = legacyPrices;
+  }catch(e){ /* ignore corrupt legacy prices */ }
+  workshopProfiles = [{
+    id: "default",
+    name: "Atölyem",
+    settings: loadLegacyProfile() || {},
+    prices: prices
+  }];
+  activeWorkshopId = "default";
+  saveWorkshopCollection();
+}
+function loadProfile(){
+  var active = getActiveWorkshop();
+  return active ? active.settings : loadLegacyProfile();
+}
+function loadLegacyPrices(){
+  try{
+    var prices = JSON.parse(localStorage.getItem("umt3d_prices_v1") || "{}");
+    return prices && typeof prices === "object" && !Array.isArray(prices) ? prices : {};
+  }catch(e){ return {}; }
+}
+function setWorkshopStatus(message){
+  var status = $("workshopStatus");
+  if(status) status.textContent = message;
+}
+function mirrorWorkshopSettings(profile){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(profile.settings || {}));
+    localStorage.setItem("umt3d_prices_v1", JSON.stringify(profile.prices || {}));
+    return true;
+  }catch(e){ return false; }
 }
 function saveProfile(){
   try{
@@ -543,11 +667,138 @@ function saveProfile(){
       resinPrinter: $("resinPrinter") ? $("resinPrinter").value : ""
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    var active = getActiveWorkshop();
+    if(active){
+      active.settings = data;
+      active.prices = loadLegacyPrices();
+      if(!saveWorkshopCollection()) setWorkshopStatus(t("workshopStorageError"));
+    }
     var pill = $("savedPill");
     pill.classList.add("show");
     clearTimeout(window.__savedTimer);
     window.__savedTimer = setTimeout(function(){ pill.classList.remove("show"); }, 1600);
-  }catch(e){ /* storage unavailable, ignore */ }
+  }catch(e){ setWorkshopStatus(t("workshopStorageError")); }
+}
+function renderWorkshopControls(){
+  var select = $("workshopSelect");
+  if(!select) return;
+  select.innerHTML = "";
+  workshopProfiles.forEach(function(profile){
+    var option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = profile.name;
+    select.appendChild(option);
+  });
+  select.value = activeWorkshopId;
+  var active = getActiveWorkshop();
+  $("workshopName").value = active ? active.name : "";
+}
+function activateWorkshop(id){
+  if(id === activeWorkshopId || !getWorkshop(id)) return;
+  saveProfile();
+  var previousId = activeWorkshopId;
+  var target = getWorkshop(id);
+  activeWorkshopId = id;
+  if(!mirrorWorkshopSettings(target) || !saveWorkshopCollection()){
+    activeWorkshopId = previousId;
+    mirrorWorkshopSettings(getActiveWorkshop());
+    setWorkshopStatus(t("workshopStorageError"));
+    renderWorkshopControls();
+    return;
+  }
+  location.reload();
+}
+function initWorkshopControls(){
+  renderWorkshopControls();
+  $("workshopSelect").addEventListener("change", function(){
+    activateWorkshop(this.value);
+  });
+  $("workshopNew").addEventListener("click", function(){
+    var name = $("workshopName").value.trim().slice(0, 48);
+    if(!name){ setWorkshopStatus(t("workshopNeedName")); return; }
+    if(workshopProfiles.some(function(profile){ return profile.name.toLocaleLowerCase() === name.toLocaleLowerCase(); })){
+      setWorkshopStatus(t("workshopDuplicate"));
+      return;
+    }
+    saveProfile();
+    var current = getActiveWorkshop();
+    var profile = {
+      id: "workshop-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      name: name,
+      settings: JSON.parse(JSON.stringify(current ? current.settings : {})),
+      prices: JSON.parse(JSON.stringify(current ? current.prices : loadLegacyPrices()))
+    };
+    var previousId = activeWorkshopId;
+    workshopProfiles.push(profile);
+    activeWorkshopId = profile.id;
+    if(!mirrorWorkshopSettings(profile) || !saveWorkshopCollection()){
+      workshopProfiles.pop();
+      activeWorkshopId = previousId;
+      mirrorWorkshopSettings(getActiveWorkshop());
+      setWorkshopStatus(t("workshopStorageError"));
+      return;
+    }
+    location.reload();
+  });
+  $("workshopRename").addEventListener("click", function(){
+    var name = $("workshopName").value.trim().slice(0, 48);
+    var active = getActiveWorkshop();
+    if(!name){ setWorkshopStatus(t("workshopNeedName")); return; }
+    if(workshopProfiles.some(function(profile){
+      return profile.id !== activeWorkshopId && profile.name.toLocaleLowerCase() === name.toLocaleLowerCase();
+    })){
+      setWorkshopStatus(t("workshopDuplicate"));
+      return;
+    }
+    saveProfile();
+    active.name = name;
+    if(!saveWorkshopCollection()){
+      setWorkshopStatus(t("workshopStorageError"));
+      return;
+    }
+    renderWorkshopControls();
+    setWorkshopStatus(t("workshopSaved"));
+  });
+  $("workshopDelete").addEventListener("click", function(){
+    if(workshopProfiles.length <= 1){ setWorkshopStatus(t("workshopLast")); return; }
+    if(!window.confirm(t("workshopDeleteConfirm"))) return;
+    saveProfile();
+    var previousProfiles = workshopProfiles.slice();
+    var previousId = activeWorkshopId;
+    workshopProfiles = workshopProfiles.filter(function(profile){ return profile.id !== activeWorkshopId; });
+    activeWorkshopId = workshopProfiles[0].id;
+    if(!mirrorWorkshopSettings(getActiveWorkshop()) || !saveWorkshopCollection()){
+      workshopProfiles = previousProfiles;
+      activeWorkshopId = previousId;
+      mirrorWorkshopSettings(getActiveWorkshop());
+      setWorkshopStatus(t("workshopStorageError"));
+      return;
+    }
+    location.reload();
+  });
+}
+
+function initOnboarding(){
+  var guide = $("onboardingGuide");
+  var key = "umt3d_onboarding_dismissed_v1";
+  var dismissed = false;
+  try{ dismissed = localStorage.getItem(key) === "1"; }catch(e){ /* storage unavailable */ }
+  if(!dismissed) guide.open = true;
+  guide.addEventListener("toggle", function(){
+    document.body.classList.toggle("onboarding-open", guide.open);
+    if(!guide.open){
+      try{ localStorage.setItem(key, "1"); }catch(e){ /* storage unavailable */ }
+    }
+  });
+  document.body.classList.toggle("onboarding-open", guide.open);
+  $("guideTrySample").addEventListener("click", function(){
+    $("sampleBtn").click();
+    guide.open = false;
+    document.body.classList.remove("onboarding-open");
+    try{ localStorage.setItem(key, "1"); }catch(e){ /* storage unavailable */ }
+    $("sampleBtn").focus();
+    $("sampleBtn").scrollIntoView({behavior:"smooth", block:"center"});
+  });
 }
 
 /* ---------------- data: materials & printers ---------------- */
@@ -1960,7 +2211,14 @@ function loadPriceOverrides(){
   catch(e){ return {}; }
 }
 function savePriceOverrides(o){
-  try{ localStorage.setItem(PRICE_KEY, JSON.stringify(o)); }catch(e){ /* ignore */ }
+  try{
+    localStorage.setItem(PRICE_KEY, JSON.stringify(o));
+    var active = getActiveWorkshop();
+    if(active){
+      active.prices = o;
+      if(!saveWorkshopCollection()) setWorkshopStatus(t("workshopStorageError"));
+    }
+  }catch(e){ setWorkshopStatus(t("workshopStorageError")); }
 }
 function applyPriceOverrides(){
   var o = loadPriceOverrides();
@@ -2003,24 +2261,38 @@ function refreshAfterPrices(){
   renderComparison();
   render();
 }
+function updateActiveMaterialPrices(overrides){
+  var fdm = MATERIALS.find(function(material){ return material.id === $("material").value; });
+  var resin = RESIN_MATERIALS.find(function(material){ return material.id === $("resinMaterial").value; });
+  var followFdm = fdm && (!$("filPrice").dataset.touched || +$("filPrice").value === fdm.price);
+  var followResin = resin && (!$("resinPrice").dataset.touched || +$("resinPrice").value === resin.price);
+  savePriceOverrides(overrides);
+  applyPriceOverrides();
+  if(followFdm){
+    var updatedFdm = MATERIALS.find(function(material){ return material.id === $("material").value; });
+    if(updatedFdm) $("filPrice").value = updatedFdm.price;
+  }
+  if(followResin){
+    var updatedResin = RESIN_MATERIALS.find(function(material){ return material.id === $("resinMaterial").value; });
+    if(updatedResin) $("resinPrice").value = updatedResin.price;
+  }
+  refreshAfterPrices();
+  saveProfile();
+}
 $("priceSave").addEventListener("click", function(){
   var o = loadPriceOverrides();
   document.querySelectorAll("#priceList input[data-key]").forEach(function(inp){
     var v = parseFloat(inp.value);
     if(!isNaN(v) && v >= 0) o[inp.dataset.key] = v;
   });
-  savePriceOverrides(o);
-  applyPriceOverrides();
-  refreshAfterPrices();
+  updateActiveMaterialPrices(o);
   var btn = $("priceSave"), orig = btn.textContent;
   btn.textContent = "✓ " + t("priceSaved");
   setTimeout(function(){ btn.textContent = orig; }, 1400);
 });
 $("priceReset").addEventListener("click", function(){
-  savePriceOverrides({});
-  applyPriceOverrides();
+  updateActiveMaterialPrices({});
   renderPriceEditor();
-  refreshAfterPrices();
 });
 
 /* ---------------- makara takibi ---------------- */
@@ -2114,8 +2386,8 @@ $("spoolUse").addEventListener("click", function(){
 });
 
 /* ---------------- yedekleme ---------------- */
-var BACKUP_KEYS = ["umt3d_calc_profile_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1","umt3d_logo_v1","umt3d_theme"];
-var BACKUP_JSON_KEYS = ["umt3d_calc_profile_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1"];
+var BACKUP_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1","umt3d_logo_v1","umt3d_theme"];
+var BACKUP_JSON_KEYS = ["umt3d_calc_profile_v1","umt3d_workshops_v1","umt3d_history_v1","umt3d_batch_v1","umt3d_prices_v1","umt3d_spools_v1"];
 function exportBackupJSON(){
   var data = {};
   BACKUP_KEYS.forEach(function(k){
@@ -2134,6 +2406,14 @@ function importBackupJSON(text){
     if(BACKUP_JSON_KEYS.indexOf(k) >= 0) JSON.parse(obj.data[k]);
   });
   keys.forEach(function(k){ localStorage.setItem(k, obj.data[k]); });
+  if(keys.indexOf(WORKSHOPS_KEY) < 0 && keys.indexOf(STORE_KEY) >= 0){
+    var active = getActiveWorkshop();
+    if(active){
+      active.settings = JSON.parse(obj.data[STORE_KEY]);
+      active.prices = obj.data[PRICE_KEY] ? JSON.parse(obj.data[PRICE_KEY]) : {};
+      saveWorkshopCollection();
+    }
+  }
   return keys.length;
 }
 $("backupExport").addEventListener("click", function(){
@@ -2357,6 +2637,7 @@ $("csvHistBtn").addEventListener("click", function(){
 
 /* ---------------- init ---------------- */
 function init(){
+  loadWorkshops();
   applyPriceOverrides();
   populateSelects();
   populateLangSelect();
@@ -2416,6 +2697,8 @@ function init(){
   checkFx();
   updateUnitsLabels();
   applyI18n();
+  initWorkshopControls();
+  initOnboarding();
   render();
 }
 init();

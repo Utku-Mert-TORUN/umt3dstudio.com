@@ -28,6 +28,63 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     await page.goto(BASE + '/calculator.html', { waitUntil: 'load' });
     await page.waitForFunction(() => window.Umt3D !== undefined);
 
+    console.log('Başlangıç rehberi ve atölye profilleri');
+    const guideOpen = await page.locator('#onboardingGuide').evaluate(el => el.open);
+    check('İlk kullanım rehberi ilk ziyarette açık', guideOpen);
+    await page.evaluate(() => {
+      localStorage.removeItem('umt3d_workshops_v1');
+      localStorage.setItem('umt3d_calc_profile_v1', JSON.stringify({elecPrice:'3.25', margin:'42'}));
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const migrated = await page.evaluate(() => ({
+      name: document.querySelector('#workshopSelect').selectedOptions[0].textContent,
+      electricity: document.querySelector('#elecPrice').value,
+      profiles: JSON.parse(localStorage.getItem('umt3d_workshops_v1')).profiles.length
+    }));
+    check('Eski ayarlar varsayılan atölye profiline taşınır', migrated.name === 'Atölyem' && migrated.electricity === '3.25' && migrated.profiles === 1, migrated);
+
+    const defaultWorkshop = await page.locator('#workshopSelect').inputValue();
+    await page.locator('#workshopName').fill('Deneme Atölyesi');
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('#workshopNew').click()
+    ]);
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const secondWorkshop = await page.locator('#workshopSelect').inputValue();
+    await page.locator('#elecPrice').fill('4.1');
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('#workshopSelect').selectOption(defaultWorkshop)
+    ]);
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const defaultElectricity = await page.locator('#elecPrice').inputValue();
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('#workshopSelect').selectOption(secondWorkshop)
+    ]);
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const secondElectricity = await page.locator('#elecPrice').inputValue();
+    check('Profiller arasında ayarlar birbirinden bağımsız saklanır', defaultElectricity === '3.25' && secondElectricity === '4.1', {defaultElectricity, secondElectricity});
+
+    await page.locator('#priceCard summary').click();
+    await page.locator('#priceList input[data-key="f:pla"]').fill('777');
+    await page.locator('#priceSave').click();
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('#workshopSelect').selectOption(defaultWorkshop)
+    ]);
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const defaultMaterialPrice = await page.locator('#filPrice').inputValue();
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('#workshopSelect').selectOption(secondWorkshop)
+    ]);
+    await page.waitForFunction(() => window.Umt3D !== undefined);
+    const secondMaterialPrice = await page.locator('#filPrice').inputValue();
+    check('Özel malzeme fiyatları profile göre saklanır', defaultMaterialPrice === '650' && secondMaterialPrice === '777', {defaultMaterialPrice, secondMaterialPrice});
+    await page.locator('#priceReset').click();
+
     console.log('G-code ayrıştırma');
     const prusa = await page.evaluate(() => window.Umt3D.parseGcode(
       '; filament used [g] = 12.34, 5.66\n; estimated printing time (normal mode) = 1h 2m 3s', 1.24));
@@ -63,6 +120,7 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     await page.evaluate(() => localStorage.setItem('umt3d_batch_v1', JSON.stringify([{name:'Test', qty:2, unit:100}])));
     const backup = await page.evaluate(() => window.Umt3D.exportBackupJSON());
     check('Yedek geçerli JSON ve uygulama imzası taşır', JSON.parse(backup).app === 'umt3d-studio');
+    check('Yedek atölye profillerini içerir', !!JSON.parse(backup).data.umt3d_workshops_v1);
     await page.evaluate(() => localStorage.removeItem('umt3d_batch_v1'));
     const restored = await page.evaluate((b) => window.Umt3D.importBackupJSON(b), backup);
     const batchBack = await page.evaluate(() => localStorage.getItem('umt3d_batch_v1'));
@@ -92,6 +150,19 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
       check(`${f}: canonical ve Open Graph`, info.canonical && info.og);
       check(`${f}: tema düğmeleri etiketli`, info.unlabeledThemeBtn === 0, info.unlabeledThemeBtn);
     }
+    await page.setViewportSize({width:390, height:844});
+    await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+    const mobile = await page.evaluate(() => {
+      const hint = document.querySelector('.install-hint');
+      const main = document.querySelector('main');
+      return {
+        burger: getComputedStyle(document.querySelector('.nav-burger')).display !== 'none',
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        hintInFlow: !!hint && hint.getBoundingClientRect().bottom <= main.getBoundingClientRect().top
+      };
+    });
+    check('Mobil gezinme ve içerik taşması kontrolü', mobile.burger && !mobile.overflow, mobile);
+    check('Ana ekrana ekleme bildirimi içeriği örtmez', mobile.hintInFlow, mobile);
     check('Sayfa hatası yok (son sayfa)', errors.length === 0, errors);
   } finally {
     await browser.close();
