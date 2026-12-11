@@ -319,8 +319,8 @@ body.loaded .hero-section .hero-stats  { animation:fadeSlideUp .6s cubic-bezier(
   -webkit-text-stroke:.5px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .hero-section .lede{
-  color:var(--muted); font-size:clamp(15px,1.6vw,18px);
-  max-width:52ch; margin:0 auto 32px; line-height:1.7; font-weight:400;
+  color:var(--fg); font-size:clamp(16px,1.7vw,19px);
+  max-width:54ch; margin:0 auto 32px; line-height:1.65; font-weight:600;
 }
 .hero-cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:60px;}
 .hero-stats{
