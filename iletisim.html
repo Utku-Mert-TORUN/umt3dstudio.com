@@ -38,9 +38,7 @@
     <div class="nav-links" id="navLinks">
       <a href="index.html">Ana Sayfa</a>
       <a href="calculator.html">Hesaplayıcı</a>
-      <a href="blog.html">Yazılar</a>
       <a href="faq.html">SSS</a>
-      <a href="oneri.html">Öneri Gönder</a>
       <a href="iletisim.html">İletişim</a>
     </div>
     <div class="nav-right">
@@ -57,26 +55,62 @@
 <main class="content-page" id="main" tabindex="-1">
   <span class="eyebrow">İLETİŞİM</span>
   <h1>Bize ulaşın</h1>
-  <p class="updated">Soru, öneri ya da hata bildirimi için yazabilirsin.</p>
-
-  <p>Merhaba, ben Utku Mert Torun. 3D baskı satışında piyasayı öğrenmek ve buna göre doğru fiyatla baskı satmak herkesin ihtiyacı. Bu konuda benzer siteler elbette var; ben de kendi sitemi kurarak hem kendime hem de bu işle uğraşan diğer insanlara yardımcı olmak istedim.</p>
-  <p>Sitede bir şey yanlış görürsen, yeni bir malzeme ya da yazıcı eklenmesini istersen veya fiyatlandırma konusunda bir sorunun olursa bana ulaşabilirsin. Her mesajı okumaya çalışıyorum.</p>
-
-  <h2>E-posta</h2>
-  <p>Sorularını, önerilerini ve hata bildirimlerini e-postayla gönderebilirsin.</p>
+  <p class="updated">Son, öneri ve destek için bize ulaşın.</p>
   <p style="margin:14px 0 0;"><a class="btn btn-primary" href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a></p>
 
-  <h2>Hata bildirirken</h2>
-  <ul>
-    <li>Hangi sayfada olduğunu ve ne yaptığını kısaca yaz.</li>
-    <li>Varsa ekran görüntüsü ekle.</li>
-    <li>Telefon mu bilgisayar mı, hangi tarayıcı kullandığını belirt.</li>
-  </ul>
-
-  <h2>Gizlilik</h2>
-  <p>Bu sayfada gönderdiğin bilgiler yalnızca mesajını yanıtlamak için kullanılır. Hesaplayıcıda girdiğin fiyat, dosya ya da teklif bilgileri bu iletişim üzerinden otomatik olarak paylaşılmaz.</p>
-
+  <h2 id="oneri">Öneri ve istek gönder</h2>
+  <p>Formu doldurun, metni kopyalayın ve e-posta ile gönderin. Sunucu kullanmadığımız için mesaj doğrudan bize ulaşmaz; kopyalayıp göndermeniz gerekiyor.</p>
+  <form id="oneriForm" class="oneri-form" onsubmit="return false;">
+    <label>Öneri türü
+      <select id="oTip">
+        <option value="Yazıcı">Yazıcı</option>
+        <option value="Malzeme">Malzeme</option>
+        <option value="Özellik">Özellik</option>
+        <option value="Hata">Hata bildirimi</option>
+        <option value="Diğer">Diğer</option>
+      </select>
+    </label>
+    <label>Adın (isteğe bağlı)
+      <input type="text" id="oAd" maxlength="60">
+    </label>
+    <label>Konu (örn. Bambu Lab A1 mini)
+      <input type="text" id="oKonu" maxlength="120">
+    </label>
+    <label>Açıklama
+      <textarea id="oNot" rows="5" maxlength="1000"></textarea>
+    </label>
+    <div class="oneri-actions">
+      <button class="btn btn-primary" type="button" id="oKopyala">📋 Metni kopyala</button>
+      <a class="btn btn-ghost" href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
+    </div>
+    <p class="muted-note" id="oDurum" role="status"></p>
+    <pre class="oneri-preview" id="oOnizle" aria-label="Önizleme"></pre>
+  </form>
 </main>
+<script>
+  (function(){
+    function metin(){
+      var v = function(id){ return (document.getElementById(id).value || "").trim(); };
+      var lines = ["Umt3D Studio — " + v("oTip") + (v("oKonu") ? ": " + v("oKonu") : "")];
+      if(v("oAd")) lines.push("Ad: " + v("oAd"));
+      if(v("oNot")) lines.push("", v("oNot"));
+      return lines.join("\n");
+    }
+    function guncelle(){ document.getElementById("oOnizle").textContent = metin(); }
+    ["oTip","oAd","oKonu","oNot"].forEach(function(id){
+      document.getElementById(id).addEventListener("input", guncelle);
+      document.getElementById(id).addEventListener("change", guncelle);
+    });
+    document.getElementById("oKopyala").addEventListener("click", function(){
+      var t = metin(), durum = document.getElementById("oDurum");
+      var done = function(){ durum.textContent = "Metin panoya kopyalandı. E-postayla gönderebilirsin."; };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(done, function(){ durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; });
+      } else { durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; }
+    });
+    guncelle();
+  })();
+</script>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -101,13 +135,12 @@
     <div>
       <h4>Geliştirici</h4>
       <div class="footer-links">
-        <span style="color:var(--fg); font-weight:700; font-size:13.5px;">Utku Mert Torun</span>
         <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom"><p class="muted-note">Bu sayfayı tarayıcınızın çeviri özelliğiyle istediğiniz dile çevirebilirsiniz.</p>
-    <span>© <span id="yr"></span> Umt3D Studio — Utku Mert Torun</span>
+    <span>© <span id="yr"></span> Umt3D Studio</span>
     <span>umt3dstudio.com</span>
   </div>
 </footer>

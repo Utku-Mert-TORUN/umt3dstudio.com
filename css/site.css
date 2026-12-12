@@ -1120,3 +1120,13 @@ p{ font-size:16px; line-height:1.7; }
 p{ font-size:18px !important; line-height:1.7; }
 li{ font-size:17px; }
 small, .eyebrow, .muted-note, .lbl{ font-size:14px !important; }
+
+/* ---------------- ana başlık: %100 zoomda da taşmasın ---------------- */
+.hero-section h1{ letter-spacing:0 !important; padding:.1em .7em .18em !important; }
+.hero-section h1 span{ letter-spacing:0; }
+@media (min-width:761px){
+  .hero-section h1{ max-width:none !important; width:max-content !important; }
+}
+
+/* ---------------- ana başlık: düz siyah yazı, arkasında dolu beyaz zemin ---------------- */
+.hero-section h1{ border:none !important; box-shadow:none !important; background:#FFFFFF !important; color:#000 !important; }

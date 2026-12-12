@@ -42,9 +42,7 @@
     <div class="nav-links" id="navLinks">
       <a href="index.html">Ana Sayfa</a>
       <a href="calculator.html">Hesaplayıcı</a>
-      <a href="blog.html">Yazılar</a>
       <a href="faq.html">SSS</a>
-      <a href="oneri.html">Öneri Gönder</a>
       <a href="iletisim.html">İletişim</a>
     </div>
     <div class="nav-right">
@@ -73,8 +71,8 @@
 
   <div class="calc-hero">
     <span class="eyebrow" data-i18n="eyebrow">OTOMATİK FİYATLANDIRMA</span>
-    <h1 data-i18n="heroTitle">Baskıyı yükle, fiyatı al.</h1>
-    <p data-i18n="heroSub">G-code dosyanı sürükle, malzeme ve yazıcını seç — gram, süre ve watt bilgisini sen yazmana gerek kalmadan dolduralım. Geri kalan ayarları bir kez gir, tarayıcın hatırlasın.</p>
+    <h1 data-i18n="heroTitle">Baskınızı yükleyin, fiyatı alın.</h1>
+    <p data-i18n="heroSub">G-code dosyanızı sürükleyin, malzeme ve yazıcınızı seçin — gram, süre ve watt bilgisini siz yazmanıza gerek kalmadan dolduralım. Geri kalan ayarları bir kez girin, tarayıcınız hatırlasın.</p>
   </div>
 
   <section class="card workshop-panel" aria-labelledby="workshopTitle">
@@ -103,11 +101,11 @@
   </section>
 
   <details class="card onboarding-guide" id="onboardingGuide">
-    <summary data-i18n="onboardingTitle">İlk kez mi kullanıyorsun? Hızlı başlangıç</summary>
-    <p class="muted-note" data-i18n="onboardingIntro">Üç adımda ilk maliyetini ve teklifini hazırla.</p>
+    <summary data-i18n="onboardingTitle">İlk kez mi kullanıyorsunuz? Hızlı başlangıç</summary>
+    <p class="muted-note" data-i18n="onboardingIntro">Üç adımda ilk maliyetinizi ve teklifinizi hazırlayın.</p>
     <ol>
-      <li data-i18n="onboardingStep1">G-code dosyanı yükle veya örnek dosyayla dene.</li>
-      <li data-i18n="onboardingStep2">Baskı türünü, malzemeyi ve yazıcını seç; gram ve süreyi kontrol et.</li>
+      <li data-i18n="onboardingStep1">G-code dosyanızı yükleyin veya örnek dosyayla deneyin.</li>
+      <li data-i18n="onboardingStep2">Baskı türünü, malzemeyi ve yazıcınızı seçin; gram ve süreyi kontrol edin.</li>
       <li data-i18n="onboardingStep3">Elektrik ve işletme maliyetlerini ayarla, ardından teklif oluştur.</li>
     </ol>
     <button class="btn btn-ghost hist-btn" id="guideTrySample" type="button" data-i18n="onboardingTry">Örnek G-code ile dene</button>
@@ -115,7 +113,7 @@
 
   <div class="job-toolbar">
     <button class="btn btn-ghost hist-btn" id="clearJobBtn" type="button">🗑️ Temizle</button>
-    <small class="muted-note">Girilen gram, süre ve müşteri bilgilerini siler; malzeme ve yazıcı ayarların kalır.</small>
+    <small class="muted-note">Girilen gram, süre ve müşteri bilgilerini siler; malzeme ve yazıcı ayarlarınız kalır.</small>
   </div>
 
   <div class="grid">
@@ -126,13 +124,13 @@
         <p class="sub" data-i18n="h1s">Cura, PrusaSlicer, OrcaSlicer, Bambu Studio veya Simplify3D çıktısı .gcode / .bgcode / .gco dosyaları desteklenir.</p>
         <div class="drop" id="dropzone">
           <div class="ic">📄</div>
-          <div class="t1" data-i18n="dropT1">G-code dosyasını buraya bırak</div>
-          <div class="t2" data-i18n="dropT2">ya da tıklayıp seç — hiçbir şey sunucuya yüklenmez, her şey tarayıcında kalır</div>
+          <div class="t1" data-i18n="dropT1">G-code dosyanızı buraya bırakın</div>
+          <div class="t2" data-i18n="dropT2">ya da tıklayıp seçin — hiçbir şey sunucuya yüklenmez, her şey tarayıcınızda kalır</div>
           <input type="file" id="fileInput" accept=".gcode,.gco,.g,.bgcode,.txt,.3mf" multiple>
         </div>
         <div class="sample-row">
           <button type="button" class="btn btn-ghost" id="sampleBtn">🧪 Örnek G-code ile dene</button>
-          <small class="muted-note">Kendi dosyan yoksa örnek değerlerle sistemi deneyebilirsin.</small>
+          <small class="muted-note">Kendi dosyanız yoksa örnek değerlerle sistemi deneyebilirsiniz.</small>
         </div>
         <div id="parseResult"></div>
       </div>
@@ -243,7 +241,7 @@
 
       <div class="card">
         <h2><span class="stepno">3</span> <span data-i18n="h3t">İşletme maliyetleri</span></h2>
-        <p class="sub" data-i18n="h3s">Bu bölüm tarayıcında saklanır, bir daha girmen gerekmez.</p>
+        <p class="sub" data-i18n="h3s">Bu bölüm tarayıcınızda saklanır, bir daha girmeniz gerekmez.</p>
         <div class="frow">
           <div class="field">
             <label><span data-i18n="lblFail">Fire / başarısız baskı payı</span></label>
@@ -343,7 +341,7 @@
               <button class="btn btn-ghost hist-btn" id="marketplacePresetSave" type="button" data-i18n="marketplacePresetSave">Bu oranı kaydet</button>
               <button class="btn btn-ghost hist-btn" id="marketplacePresetDelete" type="button" data-i18n="marketplacePresetDelete">Seçileni sil</button>
             </div>
-            <small class="muted-note" data-i18n="marketplacePresetNote">Platform oranları değişebilir; kendi güncel oranını kaydet.</small>
+            <small class="muted-note" data-i18n="marketplacePresetNote">Platform oranları değişebilir; kendi güncel oranınızı kaydedin.</small>
             <div class="muted-note" id="marketplacePresetMsg" role="status" aria-live="polite"></div>
           </div>
         </div>
@@ -433,7 +431,7 @@
                 <input type="file" id="logoInput" accept="image/*">
                 <button class="btn btn-ghost hist-btn" id="logoClear" data-i18n="logoClear">Logoyu kaldır</button>
               </div>
-              <small class="muted-note" id="logoHint" data-i18n="logoHint">PNG/JPG, en fazla 400 KB. Tarayıcında saklanır.</small>
+              <small class="muted-note" id="logoHint" data-i18n="logoHint">PNG/JPG, en fazla 400 KB. Tarayıcınızda saklanır.</small>
             </div>
           </div>
 
@@ -550,7 +548,7 @@
 
   <details class="card price-card" id="priceCard" style="margin-top:16px;">
     <summary data-i18n="priceTitle">Fiyat listesi (kendi fiyatların)</summary>
-    <p class="muted-note" data-i18n="priceNote">Değerleri değiştir ve kaydet; tüm hesaplar bu fiyatlarla yapılır.</p>
+    <p class="muted-note" data-i18n="priceNote">Değerleri değiştirin ve kaydedin; tüm hesaplar bu fiyatlarla yapılır.</p>
     <div id="priceList"></div>
     <div class="batch-actions" style="margin-top:12px;">
       <button class="btn btn-primary hist-btn" id="priceSave" data-i18n="priceSave">Kaydet</button>
@@ -581,7 +579,7 @@
 
 <footer class="site-footer" style="margin-top:0;">
   <div class="footer-bottom" style="border-top:1px solid var(--border);"><p class="muted-note">Bu sayfayı tarayıcınızın çeviri özelliğiyle istediğiniz dile çevirebilirsiniz.</p>
-    <span>© <span id="yr"></span> Umt3D Studio — Utku Mert Torun · <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a></span>
+    <span>© <span id="yr"></span> Umt3D Studio · <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a></span>
     <span><a href="hakkinda.html">Hakkında</a> · · <a href="kosullar.html">Koşullar</a> · · · umt3dstudio.com</span>
   </div>
 </footer>

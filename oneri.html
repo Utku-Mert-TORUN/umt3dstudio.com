@@ -38,9 +38,7 @@
     <div class="nav-links" id="navLinks">
       <a href="index.html">Ana Sayfa</a>
       <a href="calculator.html">Hesaplayıcı</a>
-      <a href="blog.html">Yazılar</a>
       <a href="faq.html">SSS</a>
-      <a href="oneri.html">Öneri Gönder</a>
       <a href="iletisim.html">İletişim</a>
     </div>
     <div class="nav-right">
@@ -57,35 +55,8 @@
 <main class="content-page" id="main" tabindex="-1">
   <span class="eyebrow">ÖNERİ</span>
   <h1>Öneri ve istek gönder</h1>
-  <p class="updated">Yeni bir yazıcı, malzeme ya da özellik istiyorsan buradan hazırla.</p>
-  <p>Formu doldur, metni kopyala ve e-posta ile gönder. Sunucu kullanmadığım için mesaj doğrudan bana ulaşmaz; kopyalayıp gönderman gerekiyor.</p>
-  <form id="oneriForm" class="oneri-form" onsubmit="return false;">
-    <label>Öneri türü
-      <select id="oTip">
-        <option value="Yazıcı">Yazıcı</option>
-        <option value="Malzeme">Malzeme</option>
-        <option value="Özellik">Özellik</option>
-        <option value="Hata">Hata bildirimi</option>
-        <option value="Diğer">Diğer</option>
-      </select>
-    </label>
-    <label>Adın (isteğe bağlı)
-      <input type="text" id="oAd" maxlength="60">
-    </label>
-    <label>Konu (örn. Bambu Lab A1 mini)
-      <input type="text" id="oKonu" maxlength="120">
-    </label>
-    <label>Açıklama
-      <textarea id="oNot" rows="5" maxlength="1000"></textarea>
-    </label>
-    <div class="oneri-actions">
-      <button class="btn btn-primary" type="button" id="oKopyala">📋 Metni kopyala</button>
-      <a class="btn btn-ghost" href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
-    </div>
-    <p class="muted-note" id="oDurum" role="status"></p>
-    <pre class="oneri-preview" id="oOnizle" aria-label="Önizleme"></pre>
-  </form>
-
+  <p class="updated">Öneri formu artık İletişim sayfasında.</p>
+  <p style="margin-top:24px;"><a class="btn btn-primary" href="iletisim.html#oneri">Öneri formuna git</a></p>
 </main>
 
 <footer class="site-footer">
@@ -111,43 +82,19 @@
     <div>
       <h4>Geliştirici</h4>
       <div class="footer-links">
-        <span style="color:var(--fg); font-weight:700; font-size:13.5px;">Utku Mert Torun</span>
         <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom"><p class="muted-note">Bu sayfayı tarayıcınızın çeviri özelliğiyle istediğiniz dile çevirebilirsiniz.</p>
-    <span>© <span id="yr"></span> Umt3D Studio — Utku Mert Torun</span>
+    <span>© <span id="yr"></span> Umt3D Studio</span>
     <span>umt3dstudio.com</span>
   </div>
 </footer>
 
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 <script>window.UMT_ANALYTICS_TOKEN = "";</script>
-<script>
-  (function(){
-    function metin(){
-      var v = function(id){ return (document.getElementById(id).value || "").trim(); };
-      var lines = ["Umt3D Studio — " + v("oTip") + (v("oKonu") ? ": " + v("oKonu") : "")];
-      if(v("oAd")) lines.push("Ad: " + v("oAd"));
-      if(v("oNot")) lines.push("", v("oNot"));
-      return lines.join("\n");
-    }
-    function guncelle(){ document.getElementById("oOnizle").textContent = metin(); }
-    ["oTip","oAd","oKonu","oNot"].forEach(function(id){
-      document.getElementById(id).addEventListener("input", guncelle);
-      document.getElementById(id).addEventListener("change", guncelle);
-    });
-    document.getElementById("oKopyala").addEventListener("click", function(){
-      var t = metin(), durum = document.getElementById("oDurum");
-      var done = function(){ durum.textContent = "Metin panoya kopyalandı. E-postayla gönderebilirsin."; };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(done, function(){ durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; });
-      } else { durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; }
-    });
-    guncelle();
-  })();
-</script>
+
 <script src="js/site.js"></script>
 </body>
 </html>

@@ -41,9 +41,7 @@
     <div class="nav-links" id="navLinks">
       <a href="index.html">Ana Sayfa</a>
       <a href="calculator.html">Hesaplayıcı</a>
-      <a href="blog.html">Yazılar</a>
       <a href="faq.html">SSS</a>
-      <a href="oneri.html">Öneri Gönder</a>
       <a href="iletisim.html">İletişim</a>
     </div>
     <div class="nav-right">
@@ -63,16 +61,16 @@
   <p class="updated">Fiyatlar ve malzeme değerleri her atölyeye göre değişir; burada yalnızca yöntemleri anlatıyoruz.</p>
 
   <h2>G-code dosyasını nasıl alırım?</h2>
-  <p>Modelini slicer programında (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura, Simplify3D vb.) dilimle ve çıkan <strong>.gcode</strong> dosyasını kaydet. Dosyanın sonundaki yorum satırlarında filament gramajı ve baskı süresi yazılıdır; hesaplayıcı bunları otomatik okur.</p>
+  <p>Modelini slicer programında (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura, Simplify3D vb.) dilimleyin ve çıkan <strong>.gcode</strong> dosyasını kaydedin. Dosyanın sonundaki yorum satırlarında filament gramajı ve baskı süresi yazılıdır; hesaplayıcı bunları otomatik okur.</p>
 
   <h2>Gramaj ve süre dosyada yoksa ne olur?</h2>
-  <p>Bazı slicer ayarlarında gramaj yazılmaz. Bu durumda hesaplayıcı filament uzunluğundan (1,75 mm çap ve seçtiğin malzemenin yoğunluğu) gramajı tahmin eder. Tahmin, gerçek değere yakın olsa da kesin değildir; mümkünse slicer'da gramajı açıkça etkinleştir.</p>
+  <p>Bazı slicer ayarlarında gramaj yazılmaz. Bu durumda hesaplayıcı filament uzunluğundan (1,75 mm çap ve seçtiğiniz malzemenin yoğunluğu) gramajı tahmin eder. Tahmin, gerçek değere yakın olsa da kesin değildir; mümkünse slicer'da gramajı açıkça etkinleştirin.</p>
 
   <h2>Fiyat nasıl hesaplanıyor?</h2>
   <ul>
     <li><strong>Malzeme:</strong> gram × kilogram fiyatı (reçinede ml × litre fiyatı, artı sarf malzemeler).</li>
     <li><strong>Elektrik:</strong> yazıcının watt değeri × baskı saati × kWh birim fiyatı.</li>
-    <li><strong>Başarısızlık payı:</strong> yüzde olarak eklenir; ilk baskılarda ve karmaşık modellerde daha yüksek tut.</li>
+    <li><strong>Başarısızlık payı:</strong> yüzde olarak eklenir; ilk baskılarda ve karmaşık modellerde daha yüksek tutun.</li>
     <li><strong>İşçilik:</strong> dakika × saatlik ücret (modelleme, kontrol, paketleme dahil).</li>
     <li><strong>Amortisman (isteğe bağlı):</strong> yazıcı bedeli ÷ ömür saati × baskı saati.</li>
     <li><strong>Kâr marjı:</strong> toplam maliyetin üzerine eklenen yüzde.</li>
@@ -80,22 +78,20 @@
 
   <h2>Fiyat verirken dikkat edilecekler</h2>
   <ul>
-    <li>Elektrik birim fiyatını güncel faturandan al; yıl içinde değişebilir.</li>
-    <li>Filament fiyatına sarf (nozul, yapıştırıcı, levha) payı eklemeyi unutma.</li>
-    <li>Destek malzemesi ve ayrıştırma süresi çoğu zaman gramajdan fazla emek ister; işçilik kalemine ekle.</li>
+    <li>Elektrik birim fiyatını güncel faturanızdan alın; yıl içinde değişebilir.</li>
+    <li>Filament fiyatına sarf (nozul, yapıştırıcı, levha) payı eklemeyi unutmayın.</li>
+    <li>Destek malzemesi ve ayrıştırma süresi çoğu zaman gramajdan fazla emek ister; işçilik kalemine ekleyin.</li>
     <li>Küçük siparişlerde bir taban (minimum) fiyat belirlemek, sabit giderleri karşılar.</li>
-    <li>Teklifi müşteriye vermeden önce tek bir baskıyla gerçek gramajı kontrol et.</li>
+    <li>Teklifi müşteriye vermeden önce tek bir baskıyla gerçek gramajı kontrol edin.</li>
   </ul>
 
   <h2>Reçine baskıda dikkat edilecekler</h2>
   <ul>
-    <li>Reçine cildi tahriş edebilir; nitril eldiven ve iyi havalandırma kullan.</li>
-    <li>Yıkama için IPA ve son kürleme süresi ek sarf ve elektrik demektir; hesaba kat.</li>
-    <li>Reçine hacmini ml olarak model dosyasından veya slicer'dan alabilirsin.</li>
+    <li>Reçine cildi tahriş edebilir; nitril eldiven ve iyi havalandırma kullanın.</li>
+    <li>Yıkama için IPA ve son kürleme süresi ek sarf ve elektrik demektir; hesaba katın.</li>
+    <li>Reçine hacmini ml olarak model dosyasından veya slicer'dan alabilirsiniz.</li>
   </ul>
 
-  <h2>Verilerim nerede tutuluyor?</h2>
-  <p>Her şey tarayıcında çalışır. Girdiğin ayarlar yalnızca bu cihazdaki tarayıcıda (localStorage) saklanır; sunucuya bir şey gönderilmez. Ayrıntılar için <a href="privacy.html">Gizlilik</a> sayfasına bak.</p>
 
   <p style="margin-top:32px;"><a href="calculator.html" class="btn btn-primary">Hesaplayıcıyı Aç</a></p>
 </main>
@@ -123,13 +119,12 @@
     <div>
       <h4>Geliştirici</h4>
       <div class="footer-links">
-        <span style="color:var(--fg); font-weight:700; font-size:13.5px;">Utku Mert Torun</span>
         <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom"><p class="muted-note">Bu sayfayı tarayıcınızın çeviri özelliğiyle istediğiniz dile çevirebilirsiniz.</p>
-    <span>© <span id="yr"></span> Umt3D Studio — Utku Mert Torun</span>
+    <span>© <span id="yr"></span> Umt3D Studio</span>
     <span>umt3dstudio.com</span>
   </div>
 </footer>
