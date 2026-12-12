@@ -261,7 +261,7 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     check('CSV içindeki ; ve " alanları kaçırılır', csv.includes('"Kutu; büyük"') && csv.includes('"Say ""x"""'), csv);
 
     console.log('Sayfa iskeleti ve erişilebilirlik');
-    for (const f of ['index.html','calculator.html','faq.html','privacy.html','blog.html','oneri.html','hakkinda.html','iletisim.html','kosullar.html','yazi-gcode-nasil-okunur.html','404.html']){
+    for (const f of ['index.html','calculator.html','faq.html','privacy.html','oneri.html','hakkinda.html','iletisim.html','kosullar.html','404.html']){
       await page.goto(BASE + '/' + f, { waitUntil: 'load' });
       const info = await page.evaluate(() => ({
         skip: !!document.querySelector('.skip-link'),

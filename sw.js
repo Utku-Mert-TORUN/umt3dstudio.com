@@ -3,7 +3,7 @@
 var CACHE = "umt3d-v8";
 var SHELL = [
   "./", "index.html", "calculator.html", "faq.html", "privacy.html", "hakkinda.html", "iletisim.html", "kosullar.html",
-  "blog.html", "yazi-gcode-nasil-okunur.html", "yazi-baski-maliyeti-formulu.html", "yazi-basarisizlik-payi.html", "yazi-elektrik-maliyeti.html",
+  
   "oneri.html", "404.html",
   "css/site.css", "css/calculator.css", "js/site.js", "js/calculator.js",
   "manifest.webmanifest", "favicon.ico", "assets/umt3d-icon.svg", "assets/p2s-printer.svg", "assets/filament-spool.svg",
