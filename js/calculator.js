@@ -1558,6 +1558,23 @@ var SAMPLE_GCODE = [
   "; bed_temperature = 60",
   "G28 ; home"
 ].join("\n");
+/* Girilen iş değerlerini siler; malzeme, yazıcı ve profil ayarları kalır */
+var JOB_INPUT_IDS = ["weight", "hours", "minutes", "custName", "custEmail", "custPhone"];
+function clearJob(){
+  JOB_INPUT_IDS.forEach(function(id){
+    var el = $(id);
+    if(el) el.value = el.defaultValue;
+  });
+  lastParsed = null;
+  var pr = $("parseResult"); if(pr) pr.innerHTML = "";
+  var fi = $("fileInput"); if(fi) fi.value = "";
+  ["weightAutoHint", "timeAutoHint"].forEach(function(id){
+    var el = $(id); if(el) el.innerHTML = "";
+  });
+  render();
+}
+$("clearJobBtn").addEventListener("click", clearJob);
+
 $("sampleBtn").addEventListener("click", function(){
   applyGcodeText(SAMPLE_GCODE, "ornek.gcode");
   $("parseResult").scrollIntoView({behavior:"smooth", block:"nearest"});

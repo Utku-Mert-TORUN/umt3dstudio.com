@@ -115,6 +115,7 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     await page.waitForFunction(() => window.Umt3D !== undefined);
     const secondMaterialPrice = await page.locator('#filPrice').inputValue();
     check('Özel malzeme fiyatları profile göre saklanır', defaultMaterialPrice === '650' && secondMaterialPrice === '777', {defaultMaterialPrice, secondMaterialPrice});
+    await page.evaluate(() => { document.getElementById('priceCard').open = true; });
     await page.locator('#priceReset').click();
 
     console.log('Teklif, maliyet ve sipariş akışları');
@@ -242,8 +243,8 @@ function near(a, b, eps){ return Math.abs(a - b) <= eps; }
     const restored = await page.evaluate((b) => window.Umt3D.importBackupJSON(b), backup);
     const batchBack = await page.evaluate(() => localStorage.getItem('umt3d_batch_v1'));
     check('Yedekten geri yükleme toplu listeyi geri getirir', restored >= 1 && batchBack && JSON.parse(batchBack)[0].name === 'Test', batchBack);
-    check('Yedekten geri yükleme siparişleri geri getirir',
-      JSON.parse(localStorage.getItem('umt3d_orders_v1'))[0].status === 'completed');
+    const ordersBack = await page.evaluate(() => localStorage.getItem('umt3d_orders_v1'));
+    check('Yedekten geri yükleme siparişleri geri getirir', JSON.parse(ordersBack)[0].status === 'completed');
     let rejected = false;
     try{ await page.evaluate(() => window.Umt3D.importBackupJSON('{"app":"baska","data":{}}')); }catch(e){ rejected = true; }
     check('Başka uygulamanın dosyası reddedilir', rejected);

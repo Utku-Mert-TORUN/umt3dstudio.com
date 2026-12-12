@@ -1004,9 +1004,9 @@ select{ color-scheme:inherit; }
    ========================================================================== */
 :root{ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23AEB8C7' stroke-width='2.3' stroke-linejoin='round' opacity='0.34'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2.3' stroke-linejoin='round' opacity='0.30'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
+  :root:not([data-theme="dark"]){ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2' stroke-linejoin='round' opacity='0.14'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
 }
-:root[data-theme="light"]{ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2.3' stroke-linejoin='round' opacity='0.30'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
+:root[data-theme="light"]{ --bg-sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230052CC' stroke-width='2' stroke-linejoin='round' opacity='0.14'%3E%3Ccircle cx='52' cy='62' r='30'/%3E%3Ccircle cx='52' cy='62' r='19' stroke-dasharray='3 4'/%3E%3Ccircle cx='52' cy='62' r='7'/%3E%3Cpath d='M182 36h30l-7 16h-16z'/%3E%3Cpath d='M190 52l5 16 5-16'/%3E%3Cpath d='M120 170l22 12v24l-22 12-22-12v-24z'/%3E%3Cpath d='M98 182l22 12 22-12M120 194v24'/%3E%3Cpath d='M196 196h34M196 204h26M196 212h30M196 220h20'/%3E%3C/g%3E%3C/svg%3E"); }
 body{
   background-color:var(--bg);
   background-image:
@@ -1030,3 +1030,38 @@ body{
 @media (prefers-reduced-motion: reduce){
   .card, .feature-card, .step, .blog-card{ transition:none; }
 }
+
+/* ---------------- açık tema: tek renk çok açık mavi arka plan ---------------- */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) body{
+    background-color:#EAF4FF;
+    background-image:var(--bg-sym), var(--noise);
+    background-size:260px 260px, 200px 200px;
+    background-repeat:repeat, repeat;
+  }
+}
+:root[data-theme="light"] body{
+  background-color:#EAF4FF;
+  background-image:var(--bg-sym), var(--noise);
+  background-size:260px 260px, 200px 200px;
+  background-repeat:repeat, repeat;
+}
+
+/* ---------------- ana başlık: siyah yazı, çerçeveli ---------------- */
+.hero-section h1{
+  display:inline-block; max-width:100%; color:#000 !important;
+  background:#FFFFFF; border:2px solid #000; border-radius:12px;
+  padding:.14em .42em .1em; box-shadow:6px 6px 0 #000;
+}
+.hero-section h1 span{ color:#000 !important; background:none !important; -webkit-text-fill-color:#000; }
+
+/* ---------------- kayar yazı: koyu şerit, çok açık kırmızımsı yazı ---------------- */
+.marquee{ background:#0B1120 !important; border-color:#0B1120 !important; }
+.marquee span{ color:#FECACA !important; }
+/* açık temada tek renk arka plan: hero'daki mavi ışık lekeleri kapalı */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) .hero-wrapper::before,
+  :root:not([data-theme="dark"]) .hero-wrapper::after{ display:none; }
+}
+:root[data-theme="light"] .hero-wrapper::before,
+:root[data-theme="light"] .hero-wrapper::after{ display:none; }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Öneri ve İstek — Umt3D Studio</title>
-<meta name="description" content="Yeni yazıcı, malzeme veya özellik önerisi hazırla; metni kopyalayıp Instagram üzerinden gönder.">
+<meta name="description" content="Yeni yazıcı, malzeme veya özellik önerisi hazırla; metni kopyalayıp e-posta ile gönder.">
 <meta name="author" content="Utku Mert Torun">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://umt3dstudio.com/oneri.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umt3D Studio">
 <meta property="og:title" content="Öneri ve İstek — Umt3D Studio">
-<meta property="og:description" content="Yeni yazıcı, malzeme veya özellik önerisi hazırla; metni kopyalayıp Instagram üzerinden gönder.">
+<meta property="og:description" content="Yeni yazıcı, malzeme veya özellik önerisi hazırla; metni kopyalayıp e-posta ile gönder.">
 <meta property="og:url" content="https://umt3dstudio.com/oneri.html">
 <meta property="og:image" content="https://umt3dstudio.com/assets/og.png">
 <meta property="og:locale" content="tr_TR">
@@ -58,7 +58,7 @@
   <span class="eyebrow">ÖNERİ</span>
   <h1>Öneri ve istek gönder</h1>
   <p class="updated">Yeni bir yazıcı, malzeme ya da özellik istiyorsan buradan hazırla.</p>
-  <p>Formu doldur, metni kopyala ve Instagram üzerinden gönder. Sunucu kullanmadığım için mesaj doğrudan bana ulaşmaz; kopyalayıp gönderman gerekiyor.</p>
+  <p>Formu doldur, metni kopyala ve e-posta ile gönder. Sunucu kullanmadığım için mesaj doğrudan bana ulaşmaz; kopyalayıp gönderman gerekiyor.</p>
   <form id="oneriForm" class="oneri-form" onsubmit="return false;">
     <label>Öneri türü
       <select id="oTip">
@@ -80,7 +80,7 @@
     </label>
     <div class="oneri-actions">
       <button class="btn btn-primary" type="button" id="oKopyala">📋 Metni kopyala</button>
-      <a class="btn btn-ghost" href="https://instagram.com/utku_mrt_2.1.1" target="_blank" rel="noopener">📷 Instagram'da yaz</a>
+      <a class="btn btn-ghost" href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
     </div>
     <p class="muted-note" id="oDurum" role="status"></p>
     <pre class="oneri-preview" id="oOnizle" aria-label="Önizleme"></pre>
@@ -112,7 +112,7 @@
       <h4>Geliştirici</h4>
       <div class="footer-links">
         <span style="color:var(--fg); font-weight:700; font-size:13.5px;">Utku Mert Torun</span>
-        <a href="https://instagram.com/utku_mrt_2.1.1" target="_blank" rel="noopener">📷 @utku_mrt_2.1.1</a>
+        <a href="mailto:utku.mrt211@gmail.com">✉️ utku.mrt211@gmail.com</a>
       </div>
     </div>
   </div>
@@ -140,7 +140,7 @@
     });
     document.getElementById("oKopyala").addEventListener("click", function(){
       var t = metin(), durum = document.getElementById("oDurum");
-      var done = function(){ durum.textContent = "Metin panoya kopyalandı. Instagram'da gönderebilirsin."; };
+      var done = function(){ durum.textContent = "Metin panoya kopyalandı. E-postayla gönderebilirsin."; };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(t).then(done, function(){ durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; });
       } else { durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; }
