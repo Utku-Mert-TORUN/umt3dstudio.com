@@ -199,7 +199,7 @@
     var bar = document.createElement("div");
     bar.className = "install-hint";
     bar.setAttribute("role", "status");
-    bar.innerHTML = '<div><strong>Ana ekrana ekle</strong><span>Tarayıcı menüsünden “Ana ekrana ekle” seçeneğiyle uygulama gibi aç.</span></div><button type="button" aria-label="Kapat">✕</button>';
+    bar.innerHTML = '<div><strong>Ana ekrana ekle</strong><span>Tarayıcı menüsünden “Ana ekrana ekle” seçeneğiyle uygulama gibi açın.</span></div><button type="button" aria-label="Kapat">✕</button>';
     bar.querySelector("button").addEventListener("click", function(){
       bar.remove();
       try{ localStorage.setItem(KEY, "1"); }catch(e){ /* ignore */ }

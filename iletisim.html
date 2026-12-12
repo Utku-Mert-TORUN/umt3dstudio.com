@@ -102,10 +102,10 @@
     });
     document.getElementById("oKopyala").addEventListener("click", function(){
       var t = metin(), durum = document.getElementById("oDurum");
-      var done = function(){ durum.textContent = "Metin panoya kopyalandı. E-postayla gönderebilirsin."; };
+      var done = function(){ durum.textContent = "Metin panoya kopyalandı. E-postayla gönderebilirsiniz."; };
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(done, function(){ durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; });
-      } else { durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsin."; }
+        navigator.clipboard.writeText(t).then(done, function(){ durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsiniz."; });
+      } else { durum.textContent = "Kopyalanamadı; metni önizlemeden elle seçebilirsiniz."; }
     });
     guncelle();
   })();
